@@ -1,4 +1,4 @@
-# Webradio Plasmoid
+# Plasma WebRadio
 
 [English](README.md) | **Deutsch**
 
@@ -11,7 +11,7 @@ Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer
 
 ### Hauptansicht
 
-![Webradio-Widget mit Senderliste und Lautstärkeregler](images/webradio_main.png)
+![Plasma WebRadio mit Senderliste und Lautstärkeregler](images/webradio_main.png)
 
 ### Einstellungen
 
@@ -49,22 +49,22 @@ Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer
 
 ## Installation
 
-### Weg 1: GUI
+### Weg 1: GUI (empfohlen)
 
-```bash
-./package.sh
-```
+Lade das aktuelle `.plasmoid`-Paket unter
+[GitHub Releases](https://github.com/Afraskai/plasma-webradio/releases/latest)
+herunter.
 
 Danach:
 
 1. Rechtsklick auf den Desktop → **Bearbeitungsmodus**
 2. **Miniprogramme hinzufügen …**
 3. **Neue Widgets herunterladen** → **„Installieren aus lokaler Datei …"**
-4. Die erzeugte Datei `webradio-v0.1.0.plasmoid` auswählen
+4. Die heruntergeladene `.plasmoid`-Datei auswählen
 
-Das Widget erscheint danach unter **Webradio**.
+Das Widget erscheint danach unter **Plasma WebRadio**.
 
-### Weg 2: Konsole
+### Weg 2: Konsole (aus dem Quellcode)
 
 ```bash
 ./install.sh
@@ -72,6 +72,17 @@ Das Widget erscheint danach unter **Webradio**.
 
 Installiert oder aktualisiert das Paket für den aktuellen Benutzer und startet
 `plasmashell` neu.
+
+### Paket selbst erstellen
+
+Wenn du den Quellcode heruntergeladen hast, erstellst du das `.plasmoid`-Paket
+mit:
+
+```bash
+./package.sh
+```
+
+Das Paket wird im Projektverzeichnis abgelegt.
 
 ## Konfiguration
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Installiert (oder aktualisiert) das Webradio-Plasmoid für den aktuellen Benutzer
+# Installiert (oder aktualisiert) Plasma WebRadio für den aktuellen Benutzer
 # und startet plasmashell neu, damit das Widget in der Liste erscheint.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -34,4 +34,4 @@ sleep 1
 nohup plasmashell >/dev/null 2>&1 &
 disown
 
-echo ">> Fertig. Widget im Bearbeitungsmodus unter 'Miniprogramme hinzufügen' suchen ('Webradio')."
+echo ">> Fertig. Widget im Bearbeitungsmodus unter 'Miniprogramme hinzufügen' suchen ('Plasma WebRadio')."

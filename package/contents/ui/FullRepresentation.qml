@@ -114,7 +114,7 @@ Item {
                 spacing: 0
 
                 Text {
-                    text: i18n("Webradio")
+                    text: i18n("Plasma WebRadio")
                     color: "#e5e7eb"
                     font.bold: true
                     font.pixelSize: 17

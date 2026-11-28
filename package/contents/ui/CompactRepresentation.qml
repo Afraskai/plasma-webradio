@@ -90,7 +90,7 @@ Item {
 
         Text {
             Layout.fillWidth: true
-            text: root.station ? root.station.name : i18n("Webradio")
+            text: root.station ? root.station.name : i18n("Plasma WebRadio")
             color: root.animated ? "#ffffff" : "#e5e7eb"
             font.bold: true
             font.pixelSize: 11
@@ -113,6 +113,6 @@ Item {
         }
 
         ToolTip.visible: containsMouse
-        ToolTip.text: i18n("%1 · %2", root.station ? root.station.name : i18n("Webradio"), root.statusText)
+        ToolTip.text: i18n("%1 · %2", root.station ? root.station.name : i18n("Plasma WebRadio"), root.statusText)
     }
 }

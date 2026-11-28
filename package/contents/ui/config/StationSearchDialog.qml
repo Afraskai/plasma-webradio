@@ -69,7 +69,7 @@ Dialog {
             const query = "?name=" + encodeURIComponent(term)
                 + "&hidebroken=true&order=clickcount&reverse=true&limit=30"
             pending.open("GET", dialog.mirrors[mirrorIndex] + "/json/stations/search" + query)
-            pending.setRequestHeader("User-Agent", "Webradio-Plasmoid/0.1.0")
+            pending.setRequestHeader("User-Agent", "Plasma-WebRadio/0.1.0")
             pending.onreadystatechange = () => {
                 if (pending !== dialog.request || pending.readyState !== XMLHttpRequest.DONE) {
                     return

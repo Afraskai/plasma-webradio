@@ -2,14 +2,14 @@
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
         "Id": "org.webradio.plasmoid",
-        "Name": "Webradio",
-        "Description": "Small web radio plasmoid for Plasma 6",
-        "Description[de]": "Kleines Webradio-Plasmoid für Plasma 6",
+        "Name": "Plasma WebRadio",
+        "Description": "Small internet radio widget for KDE Plasma 6",
+        "Description[de]": "Kleines Webradio-Plasmoid für KDE Plasma 6",
         "Icon": "audio-headphones",
         "Version": "0.1.0",
         "Category": "Multimedia",
         "License": "GPL-2.0-or-later",
-        "Website": "",
+        "Website": "https://github.com/Afraskai/plasma-webradio",
         "Authors": [
             {
                 "Name": "Florre",

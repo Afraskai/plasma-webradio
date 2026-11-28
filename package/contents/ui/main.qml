@@ -95,8 +95,8 @@ PlasmoidItem {
         return devices
     }
 
-    Plasmoid.title: i18n("Webradio")
-    toolTipMainText: i18n("Webradio")
+    Plasmoid.title: i18n("Plasma WebRadio")
+    toolTipMainText: i18n("Plasma WebRadio")
     toolTipSubText: {
         var name = (root.stations.length > root.currentIndex && root.currentIndex >= 0)
                 ? root.stations[root.currentIndex].name : i18n("No station");
