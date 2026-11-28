@@ -15,6 +15,8 @@ Item {
     property string statusText: "Bereit"
     property int volume: 60
     property bool muted: false
+    readonly property color playbackAccent: root.playing ? "#22c55e"
+                                            : (root.connecting ? "#f59e0b" : "#8b93a1")
 
     signal toggleRequested(int index)
     signal setVolumeRequested(int value)
@@ -50,15 +52,55 @@ Item {
             spacing: 9
 
             Rectangle {
+                id: noteTile
                 Layout.preferredWidth: 30
                 Layout.preferredHeight: 30
                 radius: 9
                 color: "#171e2a"
 
+                readonly property bool breathe: root.playing && root.animations
+                property real glowStrength: 0.24
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: noteTile.radius
+                    border.color: root.playbackAccent
+                    visible: root.playing || root.connecting
+                    opacity: noteTile.breathe ? noteTile.glowStrength : 0.24
+
+                    gradient: Gradient {
+                        GradientStop { position: 0; color: root.playbackAccent }
+                        GradientStop { position: 1; color: noteTile.color }
+                    }
+                }
+
+                SequentialAnimation {
+                    running: noteTile.breathe
+                    loops: Animation.Infinite
+
+                    NumberAnimation {
+                        target: noteTile
+                        property: "glowStrength"
+                        from: 0.24
+                        to: 0.42
+                        duration: 1400
+                        easing.type: Easing.InOutSine
+                    }
+                    NumberAnimation {
+                        target: noteTile
+                        property: "glowStrength"
+                        from: 0.42
+                        to: 0.24
+                        duration: 1400
+                        easing.type: Easing.InOutSine
+                    }
+                }
+
                 Text {
                     anchors.centerIn: parent
-                    text: "🎵"
-                    font.pixelSize: 15
+                    text: "\u266b"
+                    color: root.playbackAccent
+                    font.pixelSize: 19
                 }
             }
 
@@ -75,126 +117,9 @@ Item {
                 Text {
                     Layout.fillWidth: true
                     text: root.statusText
-                    color: root.playing ? "#22c55e" : (root.connecting ? "#f59e0b" : "#8b93a1")
+                    color: root.playbackAccent
                     font.pixelSize: 12
                     elide: Text.ElideRight
-                }
-            }
-
-            // Sanft atmender Statuspunkt statt schnellem Blinken.
-            Item {
-                id: statusArea
-                Layout.preferredWidth: 18
-                Layout.preferredHeight: 18
-
-                readonly property color dotColor: root.playing ? "#22c55e"
-                                                   : (root.connecting ? "#f59e0b" : "#4b5563")
-                readonly property bool pulse: root.animations && (root.playing || root.connecting)
-
-                Rectangle {
-                    id: dotHalo
-                    anchors.centerIn: parent
-                    width: 8
-                    height: 8
-                    radius: 4
-                    color: statusArea.dotColor
-                    opacity: 0
-
-                    // Hin und zurück, kein harter Loop-Sprung.
-                    SequentialAnimation {
-                        loops: Animation.Infinite
-                        running: statusArea.pulse
-
-                        NumberAnimation {
-                            target: dotHalo
-                            property: "opacity"
-                            from: 0.0
-                            to: 0.30
-                            duration: 900
-                            easing.type: Easing.InOutSine
-                        }
-                        NumberAnimation {
-                            target: dotHalo
-                            property: "opacity"
-                            from: 0.30
-                            to: 0.0
-                            duration: 900
-                            easing.type: Easing.InOutSine
-                        }
-
-                        onRunningChanged: {
-                            if (!running) {
-                                dotHalo.opacity = 0
-                            }
-                        }
-                    }
-                    SequentialAnimation {
-                        loops: Animation.Infinite
-                        running: statusArea.pulse
-
-                        NumberAnimation {
-                            target: dotHalo
-                            property: "scale"
-                            from: 1.0
-                            to: 2.2
-                            duration: 900
-                            easing.type: Easing.InOutSine
-                        }
-                        NumberAnimation {
-                            target: dotHalo
-                            property: "scale"
-                            from: 2.2
-                            to: 1.0
-                            duration: 900
-                            easing.type: Easing.InOutSine
-                        }
-
-                        onRunningChanged: {
-                            if (!running) {
-                                dotHalo.scale = 1.0
-                            }
-                        }
-                    }
-                }
-
-                Rectangle {
-                    id: statusDot
-                    objectName: "statusDot"
-                    anchors.centerIn: parent
-                    width: 8
-                    height: 8
-                    radius: 4
-                    color: statusArea.dotColor
-                    opacity: 0.85
-
-                    SequentialAnimation {
-                        objectName: "statusPulse"
-                        loops: Animation.Infinite
-                        running: statusArea.pulse
-
-                        NumberAnimation {
-                            target: statusDot
-                            property: "opacity"
-                            from: 0.65
-                            to: 1.0
-                            duration: 900
-                            easing.type: Easing.InOutSine
-                        }
-                        NumberAnimation {
-                            target: statusDot
-                            property: "opacity"
-                            from: 1.0
-                            to: 0.65
-                            duration: 900
-                            easing.type: Easing.InOutSine
-                        }
-
-                        onRunningChanged: {
-                            if (!running) {
-                                statusDot.opacity = 0.85
-                            }
-                        }
-                    }
                 }
             }
 

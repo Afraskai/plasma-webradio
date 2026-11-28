@@ -13,7 +13,7 @@ Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer
   wiederherstellen“
 - Lautstärke-Regler direkt im Widget (gilt nur für dieses Widget)
 - Stummschaltung
-- Dezent animierte Wiedergabe: sanft atmender Equalizer, pulsierender Statuspunkt
+- Dezent animierte Wiedergabe: sanft atmender Equalizer und grün leuchtendes Notensymbol
   und langsam scrollender Songtitel (falls der Stream Metadaten liefert)
 - Widget-Höhe passt sich der Anzahl der Sender an
 - Kompakte Panel-Ansicht: Klick = Play/Stop, Mausrad = Sender wechseln
@@ -65,7 +65,7 @@ Installiert oder aktualisiert das Paket für den aktuellen Benutzer und startet
 | Haken in der Zeile | Vorgabe-Sender einzeln an-/ausschalten (sitzt direkt in der Liste) |
 | `+ Sender hinzufügen` / `−` | Zeilen hinzufügen oder entfernen |
 | `Alle Presets wiederherstellen` | Alle Vorgaben wieder einschalten |
-| Animation bei Wiedergabe | Equalizer, Statuspunkt und Lauftext abschalten |
+| Animation bei Wiedergabe | Equalizer, Animation des Notensymbols und Lauftext abschalten |
 
 **Tipp — Sender finden:** Die Stream-URL steht meist auf der Website des Senders:
 Rechtsklick auf den eingebetteten Player → *Linkadresse kopieren*. Eine große,
