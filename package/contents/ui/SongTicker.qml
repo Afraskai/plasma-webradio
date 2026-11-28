@@ -19,6 +19,7 @@ Item {
         id: measure
         visible: false
         text: root.text
+        textFormat: Text.PlainText
         font.pixelSize: root.fontSize
         font.bold: true
     }
@@ -28,6 +29,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         width: root.shouldScroll ? root.contentWidth : root.width
         text: root.text
+        textFormat: Text.PlainText
         color: root.color
         font.pixelSize: root.fontSize
         font.bold: true

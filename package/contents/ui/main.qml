@@ -11,7 +11,8 @@ PlasmoidItem {
 
     property var stations: []
     property int currentIndex: 0
-    property string trackTitle: ""
+    property string qtTrackTitle: ""
+    readonly property string trackTitle: root.playing ? (icyMetadata.title || root.qtTrackTitle) : ""
     property string errorText: ""
     property bool animations: Plasmoid.configuration.animations
 
@@ -86,6 +87,11 @@ PlasmoidItem {
         onMetaDataChanged: root.updateTitle()
     }
 
+    IcyMetadata {
+        id: icyMetadata
+        streamUrl: root.playing ? player.source.toString() : ""
+    }
+
     Component.onCompleted: {
         root.reloadStations()
         root.stationsLoaded = true
@@ -136,7 +142,7 @@ PlasmoidItem {
         const metadata = player.metaData
         const title = metadata.stringValue(MediaMetaData.Title).trim()
         const artist = metadata.stringValue(MediaMetaData.ContributingArtist).trim()
-        root.trackTitle = artist && title && artist !== title
+        root.qtTrackTitle = artist && title && artist !== title
             ? artist + " – " + title
             : title || artist
     }
@@ -152,7 +158,7 @@ PlasmoidItem {
         }
         root.currentIndex = index
         Plasmoid.configuration.lastStation = index
-        root.trackTitle = ""
+        root.qtTrackTitle = ""
         root.errorText = ""
         player.stop()
         player.source = root.stations[index].url
@@ -162,7 +168,7 @@ PlasmoidItem {
     function selectOnly(index) {
         root.currentIndex = index
         Plasmoid.configuration.lastStation = index
-        root.trackTitle = ""
+        root.qtTrackTitle = ""
         root.errorText = ""
         player.stop()
     }

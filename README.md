@@ -104,8 +104,9 @@ nicht angefasst.
 - Die Widget-Höhe folgt der Senderanzahl (breiter wird das Widget dabei nicht):
   Sender hinzufügen lässt es wachsen, entfernen schrumpft es wieder.
 - Webradio-Streams sind Live-Streams: Es gibt keine Zeitleiste und kein Spulen.
-- Nicht alle Sender übermitteln Titelinformationen. Fehlen sie, zeigt der Lauftext
-  statisch den Sendernamen.
+- Das Widget liest Titel aus Qt Multimedia und zusätzlich aus ICY-Metadaten des
+  laufenden HTTP(S)-Streams. Die ICY-Abfrage öffnet alle 30 Sekunden kurz eine
+  separate Verbindung zum selben Sender. Fehlt ein Titel, steht dort der Hostname.
 - Wenn `import QtMultimedia` nicht gefunden wird, ist das QML-Modul von Qt
   Multimedia nicht installiert (siehe Voraussetzungen).
 
@@ -123,6 +124,7 @@ package/
         ├── main.qml
         ├── presets.js
         ├── stationStorage.js
+        ├── IcyMetadata.qml
         ├── FullRepresentation.qml
         ├── CompactRepresentation.qml
         ├── StationBar.qml
