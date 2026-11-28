@@ -16,15 +16,8 @@ PlasmoidItem {
 
     readonly property bool onDesktop: Plasmoid.formFactor === PlasmaCore.Types.Planar
     property bool stationsLoaded: false
-    readonly property int stationCount: root.stations.length
 
     Layout.preferredWidth: root.onDesktop ? 320 : -1
-
-    onStationCountChanged: {
-        if (root.onDesktop && root.stationsLoaded) {
-            Qt.callLater(root.resizeDesktopHeight)
-        }
-    }
 
     function resizeDesktopHeight() {
         if (!root.onDesktop || !root.fullRepresentationItem) {
@@ -233,6 +226,12 @@ PlasmoidItem {
     fullRepresentation: FullRepresentation {
         autoPreferredHeight: !root.onDesktop
         stations: root.stations
+        onPreferredAppletHeightChanged: {
+            // Erst das aktualisierte Layout kennt die Höhe der neuen Liste.
+            if (root.onDesktop && root.stationsLoaded) {
+                Qt.callLater(root.resizeDesktopHeight)
+            }
+        }
         currentIndex: root.currentIndex
         playing: root.playing
         connecting: root.connecting
