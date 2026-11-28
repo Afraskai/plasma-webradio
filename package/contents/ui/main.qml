@@ -159,9 +159,12 @@ PlasmoidItem {
     }
 
     function updateTitle() {
-        var title = player.metaData["title"] ? String(player.metaData["title"]).trim() : ""
-        var artist = player.metaData["artist"] ? String(player.metaData["artist"]).trim() : ""
-        root.trackTitle = (artist && title) ? (artist + " – " + title) : (title || artist || "")
+        const metadata = player.metaData
+        const title = metadata.stringValue(MediaMetaData.Title).trim()
+        const artist = metadata.stringValue(MediaMetaData.ContributingArtist).trim()
+        root.trackTitle = artist && title && artist !== title
+            ? artist + " – " + title
+            : title || artist
     }
 
     function toggle(index) {
