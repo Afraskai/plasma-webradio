@@ -1,0 +1,161 @@
+# Webradio Plasmoid
+
+[English](README.md) | **Deutsch**
+
+Ein kleines Plasmoid für **KDE Plasma 6**, das Webradio-Streams direkt auf dem
+Desktop oder im Panel abspielt. Es nutzt ausschließlich Qt6-Bordmittel
+(`MediaPlayer` / `AudioOutput` aus QtMultimedia) — kein externer Player, kein
+Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer.
+
+## Screenshots
+
+### Hauptansicht
+
+![Webradio-Widget mit Senderliste und Lautstärkeregler](images/webradio_main.png)
+
+### Einstellungen
+
+![Einstellungsdialog zur Verwaltung der Radiosender](images/webradio_settings.png)
+
+### Sendersuche
+
+![Suchdialog zum Finden von Radiosendern](images/webradio_search.png)
+
+## Funktionen
+
+- Sender als farbige Balken: **Klick auf einen Balken = Play/Stop**
+- Sender beliebig hinzufügen, entfernen und umfärben (Einstellungsdialog)
+- Sender in den Einstellungen manuell oder alphabetisch sortieren
+- Sender einzeln aktivieren oder deaktivieren; keine voreingestellten Sender
+- Lautstärke-Regler direkt im Widget (gilt nur für dieses Widget)
+- Stummschaltung
+- Dezent animierte Wiedergabe: sanft atmender Equalizer und grün leuchtendes Notensymbol
+  und langsam scrollender Songtitel (falls der Stream Metadaten liefert)
+- Widget-Höhe passt sich der Anzahl der Sender an
+- Kompakte Panel-Ansicht: Klick = Play/Stop, Mausrad = Sender wechseln
+- Deutsche und englische Oberfläche, passend zur bevorzugten Sprache von Plasma
+- Kein Autoplay nach dem Anmelden
+
+## Voraussetzungen
+
+- KDE Plasma 6
+- Qt 6 Multimedia **inklusive QML-Modul** muss installiert sein. Beispiele:
+  - Arch Linux: `qt6-multimedia`, `qt6-multimedia-ffmpeg`
+  - Debian / Ubuntu: `qml6-module-qtmultimedia` (plus Multimedia-Backend)
+- Für die Kommandozeilen-Installation: `kpackagetool6` (aus `kpackage-tools`)
+- Für `package.sh` und `install.sh`: `msgfmt` (aus `gettext`)
+- Für `package.sh`: `python3`
+
+## Installation
+
+### Weg 1: GUI
+
+```bash
+./package.sh
+```
+
+Danach:
+
+1. Rechtsklick auf den Desktop → **Bearbeitungsmodus**
+2. **Miniprogramme hinzufügen …**
+3. **Neue Widgets herunterladen** → **„Installieren aus lokaler Datei …"**
+4. Die erzeugte Datei `webradio-v0.1.0.plasmoid` auswählen
+
+Das Widget erscheint danach unter **Webradio**.
+
+### Weg 2: Konsole
+
+```bash
+./install.sh
+```
+
+Installiert oder aktualisiert das Paket für den aktuellen Benutzer und startet
+`plasmashell` neu.
+
+## Konfiguration
+
+**Zahnrad oben rechts im Widget** (alternativ: Rechtsklick → **Widget-Eigenschaften**
+→ **Allgemein**):
+
+| Einstellung | Bedeutung |
+|---|---|
+| Senderliste | Ein Sender pro Zeile: `Name \| URL \| #RRGGBB` |
+| Haken in der Zeile | Jeden Sender einzeln für das Widget aktivieren oder deaktivieren |
+| `Sender suchen …` | Nach Sendernamen suchen und Treffer aus Radio Browser übernehmen |
+| `+ Sender hinzufügen` / `−` | Zeilen hinzufügen oder entfernen |
+| `↑` / `↓` | Einen Sender in der Liste nach oben oder unten verschieben |
+| `A–Z sortieren` | Sender nach Namen sortieren |
+| Animation bei Wiedergabe | Equalizer, Animation des Notensymbols und Lauftext abschalten |
+
+Die Reihenfolge erscheint nach **Anwenden** oder **OK** auch im Widget.
+
+**Sendersuche:** Erst bei Klick auf **Suchen** oder per Enter wird der Suchbegriff
+an die [kostenlose Radio-Browser-API](https://api.radio-browser.info/) gesendet.
+**Übernehmen** ergänzt Name und Stream-URL in der Liste; gespeichert wird mit
+**Anwenden** oder **OK**. Es ist kein Konto nötig.
+
+**Manuell hinzufügen:** Die Stream-URL steht meist auf der Website des Senders:
+Rechtsklick auf den eingebetteten Player → *Linkadresse kopieren*. Eine große,
+durchsuchbare Liste gibt es auf [radio-browser.info](https://www.radio-browser.info/)
+(dort bei einem Sender auf *Copy Stream URL*). Manche Sender liefern mehrere
+Formate (MP3/AAC) — einfach ausprobieren, welche in Plasma laufen.
+
+Neue Widgets starten mit einer leeren Senderliste. Bereits gespeicherte Sender
+bleiben bei einem Update erhalten. Ein deaktivierter Sender bleibt als
+ausgegraute Zeile in den Einstellungen und erscheint nicht mehr im Widget.
+
+## Bedienung
+
+- **Desktop-Ansicht:** Senderbalken anklicken → Play/Stop. Unten Lautstärke
+  (Regler ziehen, anklicken oder Mausrad) und Mute. Das **Zahnrad** oben rechts
+  öffnet direkt die Senderverwaltung.
+- **Panel-Ansicht:** Klick → Play/Stop, Mausrad → nächster/vorheriger Sender.
+- **Tooltip:** aktueller Sender, Status und Lautstärke.
+- Die Lautstärke des Betriebssystems bleibt unverändert; der Widget-Regler wirkt
+  zusätzlich und nur auf die Wiedergabe dieses Widgets.
+
+## Hinweise
+
+- Die Sprache stellst du in den Plasma-Systemeinstellungen unter **Region und
+  Sprache** ein. Wenn keine unterstützte Sprache gewählt ist, erscheint das
+  Widget auf Englisch. Sendernamen und Musiktitel werden nicht übersetzt.
+- Die Widget-Höhe folgt der Senderanzahl (breiter wird das Widget dabei nicht):
+  Sender hinzufügen lässt es wachsen, entfernen schrumpft es wieder.
+- Webradio-Streams sind Live-Streams: Es gibt keine Zeitleiste und kein Spulen.
+- Das Widget liest Titel aus Qt Multimedia und zusätzlich aus ICY-Metadaten des
+  laufenden HTTP(S)-Streams. Die ICY-Abfrage öffnet alle 30 Sekunden kurz eine
+  separate Verbindung zum selben Sender. Fehlt ein Titel, steht dort der Hostname.
+- Wenn `import QtMultimedia` nicht gefunden wird, ist das QML-Modul von Qt
+  Multimedia nicht installiert (siehe Voraussetzungen).
+
+## Struktur
+
+```
+package/
+├── metadata.json
+└── contents/
+    ├── config/
+    │   ├── main.xml
+    │   └── config.qml
+    └── ui/
+        ├── main.qml
+        ├── stationStorage.js
+        ├── IcyMetadata.qml
+        ├── FullRepresentation.qml
+        ├── CompactRepresentation.qml
+        ├── StationBar.qml
+        ├── Equalizer.qml
+        ├── SongTicker.qml
+        └── config/
+            ├── ConfigGeneral.qml
+            └── StationSearchDialog.qml
+```
+
+Englische Texte stehen in den QML-Dateien. Deutsche Übersetzungen pflegst du in
+`translations/de.po`; beide Installationswege packen sie automatisch ins Widget.
+
+## Lizenz
+
+GPL-2.0-or-later — siehe [LICENSE](LICENSE).
+
+Autor: Florre

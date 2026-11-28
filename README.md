@@ -1,120 +1,130 @@
 # Webradio Plasmoid
 
-Ein kleines Plasmoid für **KDE Plasma 6**, das Webradio-Streams direkt auf dem
-Desktop oder im Panel abspielt. Es nutzt ausschließlich Qt6-Bordmittel
-(`MediaPlayer` / `AudioOutput` aus QtMultimedia) — kein externer Player, kein
-Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer.
+**English** | [Deutsch](README.de.md)
 
-## Funktionen
+A small widget for **KDE Plasma 6** that plays internet radio streams directly
+from your desktop or panel. It uses Qt 6's built-in `MediaPlayer` and
+`AudioOutput` from Qt Multimedia. It needs no external player or background
+process and is not tied to a particular machine or user account.
 
-- Sender als farbige Balken: **Klick auf einen Balken = Play/Stop**
-- Sender beliebig hinzufügen, entfernen und umfärben (Einstellungsdialog)
-- Sender in den Einstellungen manuell oder alphabetisch sortieren
-- Sender einzeln aktivieren oder deaktivieren; keine voreingestellten Sender
-- Lautstärke-Regler direkt im Widget (gilt nur für dieses Widget)
-- Stummschaltung
-- Dezent animierte Wiedergabe: sanft atmender Equalizer und grün leuchtendes Notensymbol
-  und langsam scrollender Songtitel (falls der Stream Metadaten liefert)
-- Widget-Höhe passt sich der Anzahl der Sender an
-- Kompakte Panel-Ansicht: Klick = Play/Stop, Mausrad = Sender wechseln
-- Deutsche und englische Oberfläche, passend zur bevorzugten Sprache von Plasma
-- Kein Autoplay nach dem Anmelden
+## Screenshots
 
-## Voraussetzungen
+### Main View
+
+![Webradio widget with a station list and volume control](images/webradio_main.png)
+
+## Features
+
+- Stations appear as colored bars: **click a bar to start or stop playback**
+- Add, remove, and recolor stations in the settings
+- Sort stations manually or alphabetically
+- Enable or disable stations individually; no stations are preconfigured
+- Adjust volume directly in the widget without affecting system volume
+- Mute playback
+- Subtle playback animations: a pulsing equalizer, a glowing green note icon,
+  and a slowly scrolling track title when the stream provides one
+- The widget height adjusts to the number of stations
+- Compact panel view: click to play or stop, scroll to switch stations
+- English and German interface, based on your preferred Plasma language
+- No autoplay after login
+
+## Requirements
 
 - KDE Plasma 6
-- Qt 6 Multimedia **inklusive QML-Modul** muss installiert sein. Beispiele:
+- Qt 6 Multimedia **including the QML module**. Example packages:
   - Arch Linux: `qt6-multimedia`, `qt6-multimedia-ffmpeg`
-  - Debian / Ubuntu: `qml6-module-qtmultimedia` (plus Multimedia-Backend)
-- Für die Kommandozeilen-Installation: `kpackagetool6` (aus `kpackage-tools`)
-- Für `package.sh` und `install.sh`: `msgfmt` (aus `gettext`)
-- Für `package.sh`: `python3`
+  - Debian / Ubuntu: `qml6-module-qtmultimedia` (plus a multimedia backend)
+- For command-line installation: `kpackagetool6` (from `kpackage-tools`)
+- For `package.sh` and `install.sh`: `msgfmt` (from `gettext`)
+- For `package.sh`: `python3`
 
 ## Installation
 
-### Weg 1: GUI
+### Option 1: Graphical Interface
 
 ```bash
 ./package.sh
 ```
 
-Danach:
+Then:
 
-1. Rechtsklick auf den Desktop → **Bearbeitungsmodus**
-2. **Miniprogramme hinzufügen …**
-3. **Neue Widgets herunterladen** → **„Installieren aus lokaler Datei …"**
-4. Die erzeugte Datei `webradio-v0.1.0.plasmoid` auswählen
+1. Right-click the desktop and choose **Enter Edit Mode**.
+2. Select **Add Widgets...**.
+3. Go to **Get New Widgets...** and choose **Install From Local File...**.
+4. Select the generated `webradio-v0.1.0.plasmoid` file.
 
-Das Widget erscheint danach unter **Webradio**.
+The widget is then listed as **Webradio**.
 
-### Weg 2: Konsole
+### Option 2: Command Line
 
 ```bash
 ./install.sh
 ```
 
-Installiert oder aktualisiert das Paket für den aktuellen Benutzer und startet
-`plasmashell` neu.
+This installs or updates the package for the current user and restarts
+`plasmashell`.
 
-## Konfiguration
+## Configuration
 
-**Zahnrad oben rechts im Widget** (alternativ: Rechtsklick → **Widget-Eigenschaften**
-→ **Allgemein**):
+Click the **gear icon in the top-right corner of the widget**. Alternatively,
+right-click the widget, open its settings, and select **General**.
 
-| Einstellung | Bedeutung |
+| Setting | What it does |
 |---|---|
-| Senderliste | Ein Sender pro Zeile: `Name | URL | #RRGGBB` |
-| Haken in der Zeile | Jeden Sender einzeln für das Widget aktivieren oder deaktivieren |
-| `Sender suchen …` | Nach Sendernamen suchen und Treffer aus Radio Browser übernehmen |
-| `+ Sender hinzufügen` / `−` | Zeilen hinzufügen oder entfernen |
-| `↑` / `↓` | Einen Sender in der Liste nach oben oder unten verschieben |
-| `A–Z sortieren` | Sender nach Namen sortieren |
-| Animation bei Wiedergabe | Equalizer, Animation des Notensymbols und Lauftext abschalten |
+| Station list | One station per row: `Name \| URL \| #RRGGBB` |
+| Checkbox | Enables or disables that station in the widget |
+| **Search for stations...** | Searches by station name and adds results from Radio Browser |
+| **+ Add station** / remove button | Adds or removes rows |
+| Up / down buttons | Move a station up or down in the list |
+| **Sort A-Z** | Sorts stations by name |
+| **Animate during playback** | Toggles the equalizer, note icon animation, and scrolling text |
 
-Die Reihenfolge erscheint nach **Anwenden** oder **OK** auch im Widget.
+The widget uses the new order after you select **Apply** or **OK**.
 
-**Sendersuche:** Erst bei Klick auf **Suchen** oder per Enter wird der Suchbegriff
-an die [kostenlose Radio-Browser-API](https://api.radio-browser.info/) gesendet.
-**Übernehmen** ergänzt Name und Stream-URL in der Liste; gespeichert wird mit
-**Anwenden** oder **OK**. Es ist kein Konto nötig.
+**Station search:** Your search term is sent to the
+[free Radio Browser API](https://api.radio-browser.info/) only when you select
+**Search** or press Enter. Select **Add** to put the station name and stream URL
+in the list, then select **Apply** or **OK** to save it. No account is required.
 
-**Manuell hinzufügen:** Die Stream-URL steht meist auf der Website des Senders:
-Rechtsklick auf den eingebetteten Player → *Linkadresse kopieren*. Eine große,
-durchsuchbare Liste gibt es auf [radio-browser.info](https://www.radio-browser.info/)
-(dort bei einem Sender auf *Copy Stream URL*). Manche Sender liefern mehrere
-Formate (MP3/AAC) — einfach ausprobieren, welche in Plasma laufen.
+**Adding stations manually:** You can often find the stream URL on the station's
+website by right-clicking its embedded player and copying the link address.
+You can also search [radio-browser.info](https://www.radio-browser.info/) and use
+**Copy Stream URL** for a station. Some stations offer multiple formats
+(MP3/AAC); try them to see which works in Plasma.
 
-Neue Widgets starten mit einer leeren Senderliste. Bereits gespeicherte Sender
-bleiben bei einem Update erhalten. Ein deaktivierter Sender bleibt als
-ausgegraute Zeile in den Einstellungen und erscheint nicht mehr im Widget.
+New widgets start with an empty station list. Updates preserve saved stations.
+Disabled stations stay in the settings as dimmed rows but do not appear in the
+widget.
 
-## Bedienung
+## Usage
 
-- **Desktop-Ansicht:** Senderbalken anklicken → Play/Stop. Unten Lautstärke
-  (Regler ziehen, anklicken oder Mausrad) und Mute. Das **Zahnrad** oben rechts
-  öffnet direkt die Senderverwaltung.
-- **Panel-Ansicht:** Klick → Play/Stop, Mausrad → nächster/vorheriger Sender.
-- **Tooltip:** aktueller Sender, Status und Lautstärke.
-- Die Lautstärke des Betriebssystems bleibt unverändert; der Widget-Regler wirkt
-  zusätzlich und nur auf die Wiedergabe dieses Widgets.
+- **Desktop view:** Click a station bar to play or stop. Use the slider or
+  scroll over it to adjust the volume, or click the mute button. The **gear icon**
+  in the top-right corner opens the station settings.
+- **Panel view:** Click to play or stop. Scroll to select the next or previous
+  station.
+- **Tooltip:** Shows the current station, playback status, and volume.
+- The widget's volume control affects only its own playback and leaves the
+  system volume unchanged.
 
-## Hinweise
+## Notes
 
-- Die Sprache stellst du in den Plasma-Systemeinstellungen unter **Region und
-  Sprache** ein. Wenn keine unterstützte Sprache gewählt ist, erscheint das
-  Widget auf Englisch. Sendernamen und Musiktitel werden nicht übersetzt.
-- Die Widget-Höhe folgt der Senderanzahl (breiter wird das Widget dabei nicht):
-  Sender hinzufügen lässt es wachsen, entfernen schrumpft es wieder.
-- Webradio-Streams sind Live-Streams: Es gibt keine Zeitleiste und kein Spulen.
-- Das Widget liest Titel aus Qt Multimedia und zusätzlich aus ICY-Metadaten des
-  laufenden HTTP(S)-Streams. Die ICY-Abfrage öffnet alle 30 Sekunden kurz eine
-  separate Verbindung zum selben Sender. Fehlt ein Titel, steht dort der Hostname.
-- Wenn `import QtMultimedia` nicht gefunden wird, ist das QML-Modul von Qt
-  Multimedia nicht installiert (siehe Voraussetzungen).
+- Set your language in Plasma System Settings under **Region & Language**. The
+  widget falls back to English if your preferred language is not supported.
+  Station names and track titles are not translated.
+- The widget grows or shrinks as you add or remove stations. Its width stays
+  the same.
+- Radio streams are live, so there is no timeline or seeking.
+- The widget reads track titles from Qt Multimedia and from ICY metadata in the
+  active HTTP(S) stream. The ICY check briefly opens a separate connection to
+  the same station every 30 seconds. If no title is available, the widget shows
+  the hostname.
+- If the `import QtMultimedia` statement fails because the module is not found,
+  install the Qt Multimedia QML module listed under Requirements.
 
-## Struktur
+## Project Structure
 
-```
+```text
 package/
 ├── metadata.json
 └── contents/
@@ -135,11 +145,11 @@ package/
             └── StationSearchDialog.qml
 ```
 
-Englische Texte stehen in den QML-Dateien. Deutsche Übersetzungen pflegst du in
-`translations/de.po`; beide Installationswege packen sie automatisch ins Widget.
+English text lives in the QML files. German translations are maintained in
+`translations/de.po`; both installation methods bundle them with the widget.
 
-## Lizenz
+## License
 
-GPL-2.0-or-later — siehe [LICENSE](LICENSE).
+GPL-2.0-or-later. See [LICENSE](LICENSE).
 
-Autor: Florre
+Author: Florre
