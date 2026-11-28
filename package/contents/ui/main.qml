@@ -4,6 +4,7 @@ import QtMultimedia
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import "presets.js" as Presets
+import "stationStorage.js" as StationStorage
 
 PlasmoidItem {
     id: root
@@ -111,35 +112,8 @@ PlasmoidItem {
         }
     }
 
-    function defaultStations() {
-        return Presets.stations()
-    }
-
     function disabledUrls() {
         return String(Plasmoid.configuration.disabledPresets || "").split("\n")
-    }
-
-    function parseStations(raw) {
-        var result = []
-        var lines = String(raw || "").split("\n")
-        for (var i = 0; i < lines.length; ++i) {
-            var line = lines[i].trim()
-            if (!line) {
-                continue
-            }
-            var parts = line.split("|")
-            var name = (parts[0] || "").trim()
-            var url = (parts[1] || "").trim()
-            var color = (parts[2] || "").trim()
-            if (!name || !url) {
-                continue
-            }
-            if (!/^#[0-9a-fA-F]{6}$/.test(color)) {
-                color = ["#f59e0b", "#ef4444", "#22c55e", "#00d4ff", "#a78bfa"][result.length % 5]
-            }
-            result.push({ name: name, url: url, color: color })
-        }
-        return result
     }
 
     function reloadStations() {
@@ -148,8 +122,8 @@ PlasmoidItem {
         // Eine bewusst leere Liste bleibt leer (alle Sender entfernt).
         // Nur wenn der Key selber fehlt, werden die Vorgaben eingesetzt.
         var list = (raw === undefined || raw === null)
-            ? defaultStations()
-            : parseStations(raw)
+            ? Presets.stations()
+            : StationStorage.parseStations(raw, false)
         list = list.filter(function (s) {
             return disabled.indexOf(s.url) === -1
         })

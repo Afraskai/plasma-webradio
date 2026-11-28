@@ -5,6 +5,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.kcmutils as KCM
 import "../presets.js" as Presets
+import "../stationStorage.js" as StationStorage
 
 KCM.SimpleKCM {
     id: cfgRoot
@@ -13,7 +14,6 @@ KCM.SimpleKCM {
     property alias cfg_animations: animCheck.checked
     property string cfg_disabledPresets: ""
 
-    readonly property var palette: ["#f59e0b", "#ef4444", "#22c55e", "#00d4ff", "#a78bfa"]
     readonly property var presets: Presets.stations()
 
     QtObject {
@@ -36,22 +36,9 @@ KCM.SimpleKCM {
         internal.updating = true
         internal.ready = false
         stationModel.clear()
-        var lines = String(stationStore.text || "").split("\n")
-        for (var i = 0; i < lines.length; ++i) {
-            var line = lines[i].trim()
-            if (!line) {
-                continue
-            }
-            var parts = line.split("|")
-            var color = (parts[2] || "").trim()
-            if (!/^#[0-9a-fA-F]{6}$/.test(color)) {
-                color = palette[stationModel.count % palette.length]
-            }
-            stationModel.append({
-                name: (parts[0] || "").trim(),
-                url: (parts[1] || "").trim(),
-                color: color
-            })
+        // Unvollständige Zeilen bleiben im Dialog bearbeitbar.
+        for (const station of StationStorage.parseStations(stationStore.text, true)) {
+            stationModel.append(station)
         }
         internal.ready = true
         internal.updating = false
@@ -61,17 +48,10 @@ KCM.SimpleKCM {
         internal.updating = true
         var lines = []
         for (var i = 0; i < stationModel.count; ++i) {
-            var e = stationModel.get(i)
-            var name = String(e.name || "").trim()
-            var url = String(e.url || "").trim()
-            var color = String(e.color || "").trim()
-            if (!/^#[0-9a-fA-F]{6}$/.test(color)) {
-                color = palette[i % palette.length]
+            const line = StationStorage.serializeStation(stationModel.get(i), i)
+            if (line) {
+                lines.push(line)
             }
-            if (!name && !url) {
-                continue
-            }
-            lines.push(name + "|" + url + "|" + color)
         }
         stationStore.text = lines.join("\n")
         internal.updating = false
@@ -273,7 +253,7 @@ KCM.SimpleKCM {
                 stationModel.append({
                     name: "",
                     url: "",
-                    color: palette[stationModel.count % palette.length]
+                    color: StationStorage.defaultColor(stationModel.count)
                 })
                 syncStore()
             }

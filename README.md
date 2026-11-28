@@ -122,6 +122,7 @@ package/
     └── ui/
         ├── main.qml
         ├── presets.js
+        ├── stationStorage.js
         ├── FullRepresentation.qml
         ├── CompactRepresentation.qml
         ├── StationBar.qml
