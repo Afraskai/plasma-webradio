@@ -3,7 +3,6 @@ import QtQuick.Layouts
 import QtMultimedia
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
-import "presets.js" as Presets
 import "stationStorage.js" as StationStorage
 
 PlasmoidItem {
@@ -123,17 +122,9 @@ PlasmoidItem {
     }
 
     function reloadStations() {
-        var raw = Plasmoid.configuration.stations
-        var disabled = disabledUrls()
-        // Eine bewusst leere Liste bleibt leer (alle Sender entfernt).
-        // Nur wenn der Key selber fehlt, werden die Vorgaben eingesetzt.
-        var list = (raw === undefined || raw === null)
-            ? Presets.stations()
-            : StationStorage.parseStations(raw, false)
-        list = list.filter(function (s) {
-            return disabled.indexOf(s.url) === -1
-        })
-        root.stations = list
+        const disabled = disabledUrls()
+        root.stations = StationStorage.parseStations(Plasmoid.configuration.stations, false)
+            .filter(station => !disabled.includes(station.url))
         var idx = Number(Plasmoid.configuration.lastStation) || 0
         root.currentIndex = Math.max(0, Math.min(idx, root.stations.length - 1))
     }

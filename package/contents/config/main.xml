@@ -7,11 +7,7 @@
 
   <group name="General">
     <entry name="stations" type="String">
-      <default xml:space="preserve">SWR1 BW|https://liveradio.swr.de/sw282p3/swr1bw/play.mp3|#f59e0b
-SWR3|https://liveradio.swr.de/sw282p3/swr3/play.mp3|#ef4444
-SWR4 BW|https://liveradio.swr.de/sw282p3/swr4bw/play.mp3|#22c55e
-SWR Kultur|https://liveradio.swr.de/sw282p3/swr2/play.mp3|#a78bfa
-Radio Seefunk|https://webradio.radio-seefunk.de/live|#00d4ff</default>
+      <default></default>
     </entry>
     <entry name="volume" type="Int">
       <default>60</default>

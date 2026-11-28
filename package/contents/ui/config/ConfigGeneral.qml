@@ -4,7 +4,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.kcmutils as KCM
-import "../presets.js" as Presets
 import "../stationStorage.js" as StationStorage
 
 KCM.SimpleKCM {
@@ -12,9 +11,8 @@ KCM.SimpleKCM {
 
     property alias cfg_stations: stationStore.text
     property alias cfg_animations: animCheck.checked
+    // Der bestehende Konfigurationsschlüssel speichert die URLs aller deaktivierten Sender.
     property string cfg_disabledPresets: ""
-
-    readonly property var presets: Presets.stations()
 
     QtObject {
         id: internal
@@ -30,6 +28,24 @@ KCM.SimpleKCM {
 
     ListModel {
         id: stationModel
+    }
+
+    StationSearchDialog {
+        id: stationSearch
+        existingUrls: StationStorage.parseStations(cfgRoot.cfg_stations, true)
+            .map(station => station.url).filter(url => url !== "")
+        onStationSelected: function (name, streamUrl) {
+            cfgRoot.addStation(name, streamUrl)
+        }
+    }
+
+    function addStation(name, url) {
+        stationModel.append({
+            name: name,
+            url: url,
+            color: StationStorage.defaultColor(stationModel.count)
+        })
+        syncStore()
     }
 
     function loadFromText() {
@@ -61,23 +77,13 @@ KCM.SimpleKCM {
         if (!internal.ready || internal.updating) {
             return
         }
-        var e = stationModel.get(idx)
-        if (role === "url" && e.url !== value && isPreset(e.url)) {
-            setDisabled(e.url, true)
+        const previousUrl = stationModel.get(idx).url
+        const newValue = role === "url" ? value.trim() : value
+        stationModel.setProperty(idx, role, newValue)
+        if (role === "url" && previousUrl !== newValue) {
+            forgetUnusedUrl(previousUrl)
         }
-        e[role] = value
-        stationModel.set(idx, e)
         syncStore()
-    }
-
-    function isPreset(url) {
-        var list = cfgRoot.presets
-        for (var i = 0; i < list.length; ++i) {
-            if (list[i].url === url) {
-                return true
-            }
-        }
-        return false
     }
 
     function isDisabled(url) {
@@ -97,33 +103,25 @@ KCM.SimpleKCM {
         cfg_disabledPresets = urls.join("\n")
     }
 
-    function togglePreset(url, enabled) {
-        // Die Zeile bleibt in der Liste sichtbar (ausgegraut), damit sich ein
-        // deaktivierter Preset einzeln wieder anschalten lässt. Das Widget
-        // filtert deaktivierte URLs beim Laden heraus.
-        setDisabled(url, !enabled)
-        syncStore()
-    }
-
-    function restoreAllPresets() {
-        var list = cfgRoot.presets
-        for (var i = 0; i < list.length; ++i) {
-            setDisabled(list[i].url, false)
-            var found = false
-            for (var j = 0; j < stationModel.count; ++j) {
-                if (stationModel.get(j).url === list[i].url) {
-                    found = true
-                    break
-                }
-            }
-            if (!found) {
-                stationModel.append({
-                    name: list[i].name,
-                    url: list[i].url,
-                    color: list[i].color
-                })
+    function hasStationUrl(url) {
+        for (let index = 0; index < stationModel.count; ++index) {
+            if (stationModel.get(index).url === url) {
+                return true
             }
         }
+        return false
+    }
+
+    function forgetUnusedUrl(url) {
+        if (url && isDisabled(url) && !hasStationUrl(url)) {
+            setDisabled(url, false)
+        }
+    }
+
+    function removeStation(index) {
+        const url = stationModel.get(index).url
+        stationModel.remove(index)
+        forgetUnusedUrl(url)
         syncStore()
     }
 
@@ -151,47 +149,35 @@ KCM.SimpleKCM {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             opacity: 0.75
-            text: "Ein Sender pro Zeile: Name | Stream-URL | Farbe. Haken bei Vorgabesendern = aktiviert. Tipp: Die Stream-URL findest du auf der Website des Senders (Rechtsklick auf den Player → Linkadresse kopieren) oder über radio-browser.info."
+            text: "Ein Sender pro Zeile: Name | Stream-URL | Farbe. Ein Haken bedeutet, dass der Sender im Widget erscheint. Über „Sender suchen …“ kannst du Streams direkt aus Radio Browser übernehmen."
         }
 
         Repeater {
             model: stationModel
 
             RowLayout {
+                id: stationRow
+
                 // Mit ComponentBehavior: Bound müssen die vom Repeater
                 // injizierten Rollen explizit deklariert werden.
                 required property int index
                 required property var model
 
-                readonly property bool disabledPreset: cfgRoot.isPreset(model.url) &&
-                                                       cfgRoot.isDisabled(model.url)
+                readonly property bool stationDisabled: cfgRoot.isDisabled(model.url)
 
                 Layout.fillWidth: true
                 spacing: 6
 
-                // Platzhalter, damit eigene Sender mit den Vorgaben fluchten.
-                Item {
-                    Layout.preferredWidth: 22
-                    Layout.preferredHeight: 24
-                    visible: !cfgRoot.isPreset(model.url)
-                }
-
                 CheckBox {
-                    objectName: "presetCheckBox"
+                    objectName: "stationCheckBox"
                     Layout.preferredWidth: 22
-                    visible: cfgRoot.isPreset(model.url)
-                    checked: !cfgRoot.isDisabled(model.url)
-                    // toggled() feuert in QQC2 nur bei Mausklick; checkedChanged
-                    // deckt auch das Wiederherstellen aller Presets ab.
-                    onCheckedChanged: {
-                        if (checked !== !cfgRoot.isDisabled(model.url)) {
-                            cfgRoot.togglePreset(model.url, checked)
-                        }
-                    }
+                    enabled: stationRow.model.url !== ""
+                    checked: enabled && !stationRow.stationDisabled
+                    onToggled: cfgRoot.setDisabled(stationRow.model.url, !checked)
 
+                    Accessible.name: stationRow.model.name
                     ToolTip.visible: hovered
-                    ToolTip.text: checked ? "Vorgabe-Sender deaktivieren"
-                                          : "Vorgabe-Sender aktivieren"
+                    ToolTip.text: checked ? "Sender deaktivieren" : "Sender aktivieren"
                 }
 
                 TextField {
@@ -200,7 +186,7 @@ KCM.SimpleKCM {
                     Layout.minimumWidth: 80
                     placeholderText: "Name"
                     text: model.name
-                    opacity: disabledPreset ? 0.45 : 1
+                    opacity: stationRow.stationDisabled ? 0.45 : 1
                     onEditingFinished: cfgRoot.updateRow(index, "name", text)
                 }
 
@@ -210,7 +196,7 @@ KCM.SimpleKCM {
                     Layout.minimumWidth: 140
                     placeholderText: "https://…"
                     text: model.url
-                    opacity: disabledPreset ? 0.45 : 1
+                    opacity: stationRow.stationDisabled ? 0.45 : 1
                     onEditingFinished: cfgRoot.updateRow(index, "url", text)
                 }
 
@@ -219,7 +205,7 @@ KCM.SimpleKCM {
                     Layout.preferredWidth: 86
                     placeholderText: "#RRGGBB"
                     text: model.color
-                    opacity: disabledPreset ? 0.45 : 1
+                    opacity: stationRow.stationDisabled ? 0.45 : 1
                     onEditingFinished: cfgRoot.updateRow(index, "color", text)
                 }
 
@@ -227,43 +213,30 @@ KCM.SimpleKCM {
                     objectName: "removeStationButton"
                     Layout.preferredWidth: 32
                     text: "−"
-                    opacity: disabledPreset ? 0.45 : 1
+                    opacity: stationRow.stationDisabled ? 0.45 : 1
                     ToolTip.visible: hovered
                     ToolTip.text: "Sender entfernen"
-                    onClicked: {
-                        var removedUrl = stationModel.get(index).url
-                        if (cfgRoot.isPreset(removedUrl)) {
-                            // Beim Vorgabesender genügt das Abhaken; die Zeile
-                            // bleibt da, damit man ihn wieder aktivieren kann.
-                            cfgRoot.togglePreset(removedUrl, false)
-                        } else {
-                            stationModel.remove(index)
-                            cfgRoot.syncStore()
-                        }
-                    }
+                    onClicked: cfgRoot.removeStation(stationRow.index)
                 }
             }
         }
 
-        Button {
-            objectName: "addStationButton"
+        Flow {
             Layout.alignment: Qt.AlignLeft
-            text: "+ Sender hinzufügen"
-            onClicked: {
-                stationModel.append({
-                    name: "",
-                    url: "",
-                    color: StationStorage.defaultColor(stationModel.count)
-                })
-                syncStore()
-            }
-        }
+            Layout.fillWidth: true
+            spacing: 6
 
-        Button {
-            objectName: "restorePresetsButton"
-            Layout.alignment: Qt.AlignLeft
-            text: "Alle Presets wiederherstellen"
-            onClicked: cfgRoot.restoreAllPresets()
+            Button {
+                objectName: "searchStationButton"
+                text: "Sender suchen …"
+                onClicked: stationSearch.open()
+            }
+
+            Button {
+                objectName: "addStationButton"
+                text: "+ Sender hinzufügen"
+                onClicked: cfgRoot.addStation("", "")
+            }
         }
 
         Rectangle {

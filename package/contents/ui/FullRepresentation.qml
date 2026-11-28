@@ -173,6 +173,16 @@ Item {
                 width: flick.width
                 spacing: 7
 
+                Text {
+                    Layout.fillWidth: true
+                    Layout.topMargin: 8
+                    visible: root.stations.length === 0
+                    text: "Keine aktiven Sender. Über das Zahnrad kannst du Sender suchen, hinzufügen oder aktivieren."
+                    color: "#8b93a1"
+                    font.pixelSize: 12
+                    wrapMode: Text.WordWrap
+                }
+
                 Repeater {
                     model: root.stations
 

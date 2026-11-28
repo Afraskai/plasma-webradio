@@ -9,8 +9,7 @@ Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer
 
 - Sender als farbige Balken: **Klick auf einen Balken = Play/Stop**
 - Sender beliebig hinzufügen, entfernen und umfärben (Einstellungsdialog)
-- Mitgelieferte Presets einzeln ab-/anschaltbar, inklusive „Alle Presets
-  wiederherstellen“
+- Sender einzeln aktivieren oder deaktivieren; keine voreingestellten Sender
 - Lautstärke-Regler direkt im Widget (gilt nur für dieses Widget)
 - Stummschaltung
 - Dezent animierte Wiedergabe: sanft atmender Equalizer und grün leuchtendes Notensymbol
@@ -62,32 +61,25 @@ Installiert oder aktualisiert das Paket für den aktuellen Benutzer und startet
 | Einstellung | Bedeutung |
 |---|---|
 | Senderliste | Ein Sender pro Zeile: `Name | URL | #RRGGBB` |
-| Haken in der Zeile | Vorgabe-Sender einzeln an-/ausschalten (sitzt direkt in der Liste) |
+| Haken in der Zeile | Jeden Sender einzeln für das Widget aktivieren oder deaktivieren |
+| `Sender suchen …` | Nach Sendernamen suchen und Treffer aus Radio Browser übernehmen |
 | `+ Sender hinzufügen` / `−` | Zeilen hinzufügen oder entfernen |
-| `Alle Presets wiederherstellen` | Alle Vorgaben wieder einschalten |
 | Animation bei Wiedergabe | Equalizer, Animation des Notensymbols und Lauftext abschalten |
 
-**Tipp — Sender finden:** Die Stream-URL steht meist auf der Website des Senders:
+**Sendersuche:** Erst bei Klick auf **Suchen** oder per Enter wird der Suchbegriff
+an die [kostenlose Radio-Browser-API](https://api.radio-browser.info/) gesendet.
+**Übernehmen** ergänzt Name und Stream-URL in der Liste; gespeichert wird mit
+**Anwenden** oder **OK**. Es ist kein Konto nötig.
+
+**Manuell hinzufügen:** Die Stream-URL steht meist auf der Website des Senders:
 Rechtsklick auf den eingebetteten Player → *Linkadresse kopieren*. Eine große,
 durchsuchbare Liste gibt es auf [radio-browser.info](https://www.radio-browser.info/)
 (dort bei einem Sender auf *Copy Stream URL*). Manche Sender liefern mehrere
 Formate (MP3/AAC) — einfach ausprobieren, welche in Plasma laufen.
 
-Vorbelegte Sender (öffentliche Streams, stehen auch in `presets.js`):
-
-```
-SWR1 BW|https://liveradio.swr.de/sw282p3/swr1bw/play.mp3|#f59e0b
-SWR3|https://liveradio.swr.de/sw282p3/swr3/play.mp3|#ef4444
-SWR4 BW|https://liveradio.swr.de/sw282p3/swr4bw/play.mp3|#22c55e
-SWR Kultur|https://liveradio.swr.de/sw282p3/swr2/play.mp3|#a78bfa
-Radio Seefunk|https://webradio.radio-seefunk.de/live|#00d4ff
-```
-
-Weitere Sender lassen sich durch Einfügen einer analogen Zeile ergänzen. Stream-
-URLs ändern sich gelegentlich — dann einfach hier anpassen. Ein abgehaktes
-Preset bleibt als ausgegraute Zeile stehen (damit man es einzeln wieder
-anhaken kann), erscheint aber nicht mehr im Widget. Eigene Sender werden davon
-nicht angefasst.
+Neue Widgets starten mit einer leeren Senderliste. Bereits gespeicherte Sender
+bleiben bei einem Update erhalten. Ein deaktivierter Sender bleibt als
+ausgegraute Zeile in den Einstellungen und erscheint nicht mehr im Widget.
 
 ## Bedienung
 
@@ -122,7 +114,6 @@ package/
     │   └── config/ConfigGeneral.qml
     └── ui/
         ├── main.qml
-        ├── presets.js
         ├── stationStorage.js
         ├── IcyMetadata.qml
         ├── FullRepresentation.qml
