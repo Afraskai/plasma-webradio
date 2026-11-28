@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
+  <kcfgfile name=""/>
+
+  <group name="General">
+    <entry name="stations" type="String">
+      <default xml:space="preserve">SWR1 BW|https://liveradio.swr.de/sw282p3/swr1bw/play.mp3|#f59e0b
+SWR3|https://liveradio.swr.de/sw282p3/swr3/play.mp3|#ef4444
+SWR4 BW|https://liveradio.swr.de/sw282p3/swr4bw/play.mp3|#22c55e
+SWR Kultur|https://liveradio.swr.de/sw282p3/swr2/play.mp3|#a78bfa
+Radio Seefunk|https://webradio.radio-seefunk.de/live|#00d4ff</default>
+    </entry>
+    <entry name="volume" type="Int">
+      <default>60</default>
+    </entry>
+    <entry name="muted" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="lastStation" type="Int">
+      <default>0</default>
+    </entry>
+    <entry name="animations" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="disabledPresets" type="String">
+      <default></default>
+    </entry>
+  </group>
+
+</kcfg>

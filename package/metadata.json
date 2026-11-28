@@ -1,0 +1,22 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "org.webradio.plasmoid",
+        "Name": "Webradio",
+        "Name[en]": "Webradio",
+        "Description": "Kleines Webradio-Plasmoid für Plasma 6",
+        "Description[en]": "Small web radio plasmoid for Plasma 6",
+        "Icon": "audio-headphones",
+        "Version": "0.1.0",
+        "Category": "Multimedia",
+        "License": "GPL-2.0-or-later",
+        "Website": "",
+        "Authors": [
+            {
+                "Name": "Florre",
+                "Email": ""
+            }
+        ]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
