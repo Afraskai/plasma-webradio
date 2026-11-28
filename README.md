@@ -20,7 +20,8 @@ process and is not tied to a particular machine or user account.
 - Sort stations manually or alphabetically
 - Enable or disable stations individually; no stations are preconfigured
 - Adjust volume directly in the widget without affecting system volume
-- Mute playback
+- Select the audio output device by clicking the speaker icon, including mute;
+  the selection survives a restart
 - Subtle playback animations: a pulsing equalizer, a glowing green note icon,
   and a slowly scrolling track title when the stream provides one
 - The widget height adjusts to the number of stations
@@ -99,13 +100,18 @@ widget.
 ## Usage
 
 - **Desktop view:** Click a station bar to play or stop. Use the slider or
-  scroll over it to adjust the volume, or click the mute button. The **gear icon**
-  in the top-right corner opens the station settings.
+  scroll over it to adjust the volume. The **speaker icon** opens the list of
+  audio output devices (e.g. a Bluetooth speaker) and the mute option. The **gear
+  icon** in the top-right corner opens the station settings.
 - **Panel view:** Click to play or stop. Scroll to select the next or previous
   station.
 - **Tooltip:** Shows the current station, playback status, and volume.
 - The widget's volume control affects only its own playback and leaves the
   system volume unchanged.
+- A Bluetooth speaker must be paired and connected in Plasma before it appears
+  in the device list. **System default** follows the choice made in Plasma's
+  volume applet. If a saved device is unavailable, the widget falls back to the
+  system default automatically.
 
 ## Notes
 

@@ -28,7 +28,8 @@ Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer
 - Sender in den Einstellungen manuell oder alphabetisch sortieren
 - Sender einzeln aktivieren oder deaktivieren; keine voreingestellten Sender
 - Lautstärke-Regler direkt im Widget (gilt nur für dieses Widget)
-- Stummschaltung
+- Ausgabegerät im Widget wählbar (Klick auf das Lautsprechersymbol), inklusive
+  Stummschaltung; Auswahl bleibt nach einem Neustart erhalten
 - Dezent animierte Wiedergabe: sanft atmender Equalizer und grün leuchtendes Notensymbol
   und langsam scrollender Songtitel (falls der Stream Metadaten liefert)
 - Widget-Höhe passt sich der Anzahl der Sender an
@@ -107,12 +108,17 @@ ausgegraute Zeile in den Einstellungen und erscheint nicht mehr im Widget.
 ## Bedienung
 
 - **Desktop-Ansicht:** Senderbalken anklicken → Play/Stop. Unten Lautstärke
-  (Regler ziehen, anklicken oder Mausrad) und Mute. Das **Zahnrad** oben rechts
-  öffnet direkt die Senderverwaltung.
+  (Regler ziehen, anklicken oder Mausrad). Das **Lautsprechersymbol** öffnet die
+  Liste der Ausgabegeräte (z. B. Bluetooth-Anlage) und die Stummschaltung. Das
+  **Zahnrad** oben rechts öffnet direkt die Senderverwaltung.
 - **Panel-Ansicht:** Klick → Play/Stop, Mausrad → nächster/vorheriger Sender.
 - **Tooltip:** aktueller Sender, Status und Lautstärke.
 - Die Lautstärke des Betriebssystems bleibt unverändert; der Widget-Regler wirkt
   zusätzlich und nur auf die Wiedergabe dieses Widgets.
+- Ein Bluetooth-Lautsprecher muss zuvor in Plasma gekoppelt und verbunden sein,
+  damit er in der Geräteliste erscheint. „Systemstandard" folgt der Auswahl im
+  Plasma-Lautstärkeapplet. Ist ein gespeichertes Gerät gerade nicht erreichbar,
+  wird automatisch der Systemstandard verwendet.
 
 ## Hinweise
 

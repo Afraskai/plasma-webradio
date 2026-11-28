@@ -34,6 +34,12 @@ msgstr "Schon in der Liste"
 msgid "Animate during playback"
 msgstr "Animation bei Wiedergabe"
 
+msgid "Audio output"
+msgstr "Audioausgabe"
+
+msgid "Audio output: %1"
+msgstr "Audioausgabe: %1"
+
 msgid "Close"
 msgstr "Schließen"
 
@@ -79,6 +85,9 @@ msgstr "Sender nach unten verschieben"
 msgid "Move station up"
 msgstr "Sender nach oben verschieben"
 
+msgid "Mute"
+msgstr "Stummschalten"
+
 msgid "Name"
 msgstr "Name"
 
@@ -87,6 +96,9 @@ msgid ""
 msgstr ""
 "Keine aktiven Sender. Über das Zahnrad kannst du Sender suchen, hinzufügen "
 "oder aktivieren."
+
+msgid "No audio devices found."
+msgstr "Keine Audiogeräte gefunden."
 
 msgid "No matching stations found."
 msgstr "Keine passenden Sender gefunden."
@@ -127,6 +139,12 @@ msgstr "Quelle: Radio Browser"
 
 msgid "Station name"
 msgstr "Sendername"
+
+msgid "System default"
+msgstr "Systemstandard"
+
+msgid "Unmute"
+msgstr "Stummschaltung aufheben"
 
 msgid ""
 "Volume is set directly in the widget and only affects this widget. If a "

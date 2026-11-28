@@ -15,6 +15,9 @@ Item {
     property string statusText: ""
     property int volume: 60
     property bool muted: false
+    property var audioDevices: []
+    property string audioDeviceId: ""
+    property string audioDeviceLabel: ""
     readonly property string volumeText: i18n("%1%", root.volume)
     readonly property color playbackAccent: root.playing ? "#22c55e"
                                             : (root.connecting ? "#f59e0b" : "#8b93a1")
@@ -22,6 +25,7 @@ Item {
     signal toggleRequested(int index)
     signal setVolumeRequested(int value)
     signal muteToggled()
+    signal audioDeviceSelected(string id)
     signal configureRequested()
 
     // Höhe folgt der Anzahl der Sender, damit die Miniapp beim Entfernen
@@ -211,14 +215,152 @@ Item {
             Layout.fillWidth: true
             spacing: 8
 
-            Text {
-                text: root.muted ? "🔇" : "🔊"
-                font.pixelSize: 15
+            Item {
+                id: speakerButton
+                Layout.preferredWidth: 24
+                Layout.preferredHeight: 24
+
+                Text {
+                    anchors.centerIn: parent
+                    text: root.muted ? "🔇" : "🔊"
+                    font.pixelSize: 15
+                    color: speakerArea.containsMouse || devicePopup.opened ? "#e5e7eb" : "#8b93a1"
+                }
 
                 MouseArea {
+                    id: speakerArea
                     anchors.fill: parent
+                    hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: root.muteToggled()
+                    onClicked: devicePopup.open()
+
+                    ToolTip.visible: containsMouse && !devicePopup.opened
+                    ToolTip.text: i18n("Audio output: %1", root.audioDeviceLabel)
+                }
+
+                Popup {
+                    id: devicePopup
+                    x: 0
+                    y: -implicitHeight - 8
+                    width: Math.max(240, speakerButton.width)
+                    modal: false
+                    focus: true
+                    padding: 0
+                    closePolicy: Popup.CloseOnPressOutside | Popup.CloseOnEscape
+
+                    background: Rectangle {
+                        color: "#151b24"
+                        border.width: 1
+                        border.color: "#2a3442"
+                        radius: 8
+                    }
+
+                    contentItem: ColumnLayout {
+                        spacing: 2
+
+                        Text {
+                            Layout.fillWidth: true
+                            Layout.leftMargin: 9
+                            Layout.topMargin: 7
+                            Layout.bottomMargin: 3
+                            text: i18n("Audio output")
+                            color: "#8b93a1"
+                            font.bold: true
+                            font.pixelSize: 11
+                        }
+
+                        Repeater {
+                            model: root.audioDevices
+
+                            delegate: Item {
+                                id: deviceRow
+                                required property var modelData
+                                readonly property bool selected: String(deviceRow.modelData.id) === String(root.audioDeviceId)
+
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 26
+
+                                Rectangle {
+                                    anchors.fill: parent
+                                    radius: 5
+                                    color: deviceRow.selected ? "#1d2b39"
+                                         : (deviceArea.containsMouse ? "#1a222d" : "transparent")
+                                }
+
+                                RowLayout {
+                                    anchors.fill: parent
+                                    anchors.leftMargin: 9
+                                    anchors.rightMargin: 8
+                                    spacing: 6
+
+                                    Text {
+                                        Layout.fillWidth: true
+                                        text: deviceRow.modelData.name
+                                        color: deviceRow.selected ? "#00d4ff" : "#e5e7eb"
+                                        font.pixelSize: 12
+                                        elide: Text.ElideRight
+                                    }
+
+                                    Text {
+                                        visible: deviceRow.selected
+                                        text: "✓"
+                                        color: "#00d4ff"
+                                        font.pixelSize: 12
+                                    }
+                                }
+
+                                MouseArea {
+                                    id: deviceArea
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: {
+                                        root.audioDeviceSelected(deviceRow.modelData.id)
+                                        devicePopup.close()
+                                    }
+                                }
+                            }
+                        }
+
+                        Text {
+                            Layout.fillWidth: true
+                            visible: root.audioDevices.length <= 1
+                            text: i18n("No audio devices found.")
+                            color: "#8b93a1"
+                            font.pixelSize: 11
+                            wrapMode: Text.WordWrap
+                        }
+
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.leftMargin: 6
+                            Layout.rightMargin: 6
+                            Layout.preferredHeight: 1
+                            color: "#2a3442"
+                        }
+
+                        Item {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 26
+
+                            Text {
+                                anchors.left: parent.left
+                                anchors.leftMargin: 9
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: root.muted ? i18n("Unmute") : i18n("Mute")
+                                color: muteArea.containsMouse ? "#e5e7eb" : "#8b93a1"
+                                font.pixelSize: 12
+                            }
+
+                            MouseArea {
+                                id: muteArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: root.muteToggled()
+                            }
+                        }
+                    }
                 }
             }
 

@@ -14,6 +14,7 @@ PlasmoidItem {
     readonly property string trackTitle: root.playing ? (icyMetadata.title || root.qtTrackTitle) : ""
     property string errorText: ""
     property bool animations: Plasmoid.configuration.animations
+    property string audioDeviceId: Plasmoid.configuration.audioDevice || ""
 
     readonly property bool onDesktop: Plasmoid.formFactor === PlasmaCore.Types.Planar
     property bool stationsLoaded: false
@@ -52,6 +53,48 @@ PlasmoidItem {
         return i18n("Ready");
     }
 
+    MediaDevices {
+        id: mediaDevices
+    }
+
+    // Gespeichert wird nur die ID. Ist das Gerät (z. B. Bluetooth) gerade nicht
+    // erreichbar, wird automatisch das Systemstandardgerät verwendet.
+    function audioDeviceById(id) {
+        const outputs = mediaDevices.audioOutputs
+        for (let i = 0; i < outputs.length; ++i) {
+            // id ist in manchen Qt-Versionen ein JS-Objekt, daher als String vergleichen.
+            if (String(outputs[i].id) === String(id)) {
+                return outputs[i]
+            }
+        }
+        return mediaDevices.defaultAudioOutput
+    }
+
+    readonly property var selectedAudioDevice: root.audioDeviceById(root.audioDeviceId)
+    readonly property bool audioDeviceAvailable: root.audioDeviceId === "" ||
+        (!!root.selectedAudioDevice &&
+         String(root.selectedAudioDevice.id) === String(root.audioDeviceId))
+    readonly property string activeAudioDeviceId: root.audioDeviceAvailable ? root.audioDeviceId : ""
+    readonly property string audioDeviceLabel: {
+        if (!root.audioDeviceAvailable || root.audioDeviceId === "") {
+            return i18n("System default")
+        }
+        return String(root.selectedAudioDevice.description || root.selectedAudioDevice.id)
+    }
+
+    readonly property var audioDeviceModel: {
+        const devices = [{ id: "", name: i18n("System default") }]
+        const outputs = mediaDevices.audioOutputs
+        for (let i = 0; i < outputs.length; ++i) {
+            const device = outputs[i]
+            devices.push({
+                id: String(device.id),
+                name: String(device.description || device.id)
+            })
+        }
+        return devices
+    }
+
     Plasmoid.title: i18n("Webradio")
     toolTipMainText: i18n("Webradio")
     toolTipSubText: {
@@ -70,6 +113,7 @@ PlasmoidItem {
         id: player
         audioOutput: AudioOutput {
             id: audio
+            device: root.selectedAudioDevice
             volume: Plasmoid.configuration.volume / 100
             muted: Plasmoid.configuration.muted
         }
@@ -207,6 +251,16 @@ PlasmoidItem {
         Plasmoid.configuration.muted = !Plasmoid.configuration.muted
     }
 
+    function selectAudioDevice(id) {
+        const nextId = String(id || "")
+        if (nextId === root.audioDeviceId) {
+            return
+        }
+        // AudioOutput öffnet bei deviceChanged den Stream auf dem neuen Gerät,
+        // ein zusätzliches Stop/Play ist dafür nicht nötig.
+        Plasmoid.configuration.audioDevice = nextId
+    }
+
     compactRepresentation: CompactRepresentation {
         stations: root.stations
         currentIndex: root.currentIndex
@@ -239,6 +293,10 @@ PlasmoidItem {
         onToggleRequested: function (index) { root.toggle(index) }
         onSetVolumeRequested: function (value) { root.setVolume(value) }
         onMuteToggled: root.toggleMute()
+        audioDevices: root.audioDeviceModel
+        audioDeviceId: root.activeAudioDeviceId
+        audioDeviceLabel: root.audioDeviceLabel
+        onAudioDeviceSelected: function (id) { root.selectAudioDevice(id) }
         onConfigureRequested: {
             var action = Plasmoid.internalAction("configure")
             if (action) {
