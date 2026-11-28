@@ -1,0 +1,142 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Webradio Plasmoid\n"
+"PO-Revision-Date: 2026-11-23 00:00+0000\n"
+"Last-Translator: Webradio Plasmoid contributors\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 kbit/s"
+msgstr "%1 kbit/s"
+
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+msgid "%1 · %2 · %3"
+msgstr "%1 · %2 · %3"
+
+msgid "%1%"
+msgstr "%1 %"
+
+msgid "+ Add station"
+msgstr "+ Sender hinzufügen"
+
+msgid "Add"
+msgstr "Übernehmen"
+
+msgid "Already in the list"
+msgstr "Schon in der Liste"
+
+msgid "Animate during playback"
+msgstr "Animation bei Wiedergabe"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Connecting…"
+msgstr "Verbinde …"
+
+msgid "Disable station"
+msgstr "Sender deaktivieren"
+
+msgid ""
+"Each row contains a station name, stream URL and color. Checked stations "
+"appear in the widget. Use “Search for stations…” to add streams from Radio "
+"Browser."
+msgstr ""
+"Jede Zeile enthält einen Sendernamen, eine Stream-URL und eine Farbe. "
+"Ein Haken bedeutet, dass der Sender im Widget erscheint. Über "
+"„Sender suchen …“ kannst du Streams aus Radio Browser übernehmen."
+
+msgid "Enable station"
+msgstr "Sender aktivieren"
+
+msgid "Enter at least two characters to search for a station."
+msgstr "Gib mindestens zwei Zeichen ein, um nach einem Sender zu suchen."
+
+msgid "Enter station name"
+msgstr "Sendername eingeben"
+
+msgid "Error"
+msgstr "Fehler"
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "LIVE"
+msgstr "LIVE"
+
+msgid "Manage stations…"
+msgstr "Sender verwalten …"
+
+msgid "Move station down"
+msgstr "Sender nach unten verschieben"
+
+msgid "Move station up"
+msgstr "Sender nach oben verschieben"
+
+msgid "Name"
+msgstr "Name"
+
+msgid ""
+"No active stations. Use the settings button to find, add or enable stations."
+msgstr ""
+"Keine aktiven Sender. Über das Zahnrad kannst du Sender suchen, hinzufügen "
+"oder aktivieren."
+
+msgid "No matching stations found."
+msgstr "Keine passenden Sender gefunden."
+
+msgid "No station"
+msgstr "Kein Sender"
+
+msgid "Radio Browser is currently unavailable. Please try again later."
+msgstr ""
+"Radio Browser ist gerade nicht erreichbar. Bitte versuche es später erneut."
+
+msgid "Ready"
+msgstr "Bereit"
+
+msgid "Remove station"
+msgstr "Sender entfernen"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Search canceled."
+msgstr "Suche abgebrochen."
+
+msgid "Search for stations"
+msgstr "Sender suchen"
+
+msgid "Search for stations…"
+msgstr "Sender suchen …"
+
+msgid "Searching…"
+msgstr "Suche läuft …"
+
+msgid "Sort A–Z"
+msgstr "A–Z sortieren"
+
+msgid "Source: Radio Browser"
+msgstr "Quelle: Radio Browser"
+
+msgid "Station name"
+msgstr "Sendername"
+
+msgid ""
+"Volume is set directly in the widget and only affects this widget. If a "
+"stream URL changes, update it here."
+msgstr ""
+"Die Lautstärke wird direkt im Widget eingestellt und gilt nur für dieses "
+"Widget. Wenn sich eine Stream-URL ändert, kannst du sie hier anpassen."
+
+msgid "Volume: %1"
+msgstr "Lautstärke: %1"
+
+msgid "Webradio"
+msgstr "Webradio"

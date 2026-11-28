@@ -41,23 +41,24 @@ PlasmoidItem {
 
     readonly property string statusText: {
         if (root.errorText !== "") {
-            return "Fehler";
+            return i18n("Error");
         }
         if (root.connecting) {
-            return "Verbinde …";
+            return i18n("Connecting…");
         }
         if (root.playing) {
-            return "LIVE";
+            return i18n("LIVE");
         }
-        return "Bereit";
+        return i18n("Ready");
     }
 
     Plasmoid.title: i18n("Webradio")
     toolTipMainText: i18n("Webradio")
     toolTipSubText: {
         var name = (root.stations.length > root.currentIndex && root.currentIndex >= 0)
-                ? root.stations[root.currentIndex].name : "Kein Sender";
-        return name + " · " + root.statusText + " · " + Plasmoid.configuration.volume + " %";
+                ? root.stations[root.currentIndex].name : i18n("No station");
+        const volumeText = i18n("%1%", Plasmoid.configuration.volume);
+        return i18n("%1 · %2 · %3", name, root.statusText, volumeText);
     }
 
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
@@ -122,11 +123,31 @@ PlasmoidItem {
     }
 
     function reloadStations() {
+        const previousStation = root.stations[root.currentIndex]
         const disabled = disabledUrls()
         root.stations = StationStorage.parseStations(Plasmoid.configuration.stations, false)
             .filter(station => !disabled.includes(station.url))
-        var idx = Number(Plasmoid.configuration.lastStation) || 0
-        root.currentIndex = Math.max(0, Math.min(idx, root.stations.length - 1))
+
+        const savedIndex = Number(Plasmoid.configuration.lastStation) || 0
+        let selectedIndex = -1
+        if (previousStation) {
+            selectedIndex = root.stations.findIndex(station =>
+                station.url === previousStation.url && station.name === previousStation.name)
+            if (selectedIndex < 0) {
+                selectedIndex = root.stations.findIndex(station => station.url === previousStation.url)
+            }
+            if (selectedIndex < 0) {
+                player.stop()
+                root.qtTrackTitle = ""
+                root.errorText = ""
+            }
+        }
+        root.currentIndex = selectedIndex >= 0
+            ? selectedIndex
+            : Math.max(0, Math.min(savedIndex, root.stations.length - 1))
+        if (previousStation && root.currentIndex !== savedIndex) {
+            Plasmoid.configuration.lastStation = root.currentIndex
+        }
     }
 
     function updateTitle() {
@@ -193,6 +214,7 @@ PlasmoidItem {
         connecting: root.connecting
         animations: root.animations
         trackTitle: root.trackTitle
+        statusText: root.statusText
         onToggleRequested: root.toggle(root.currentIndex)
         onCycleRequested: function (delta) { root.cycle(delta) }
     }

@@ -11,26 +11,31 @@ Dialog {
     signal stationSelected(string name, string streamUrl)
 
     property var results: []
-    property string message: qsTr("Gib mindestens zwei Zeichen ein, um nach einem Sender zu suchen.")
+    property string message: i18n("Enter at least two characters to search for a station.")
     property var request: null
     readonly property var mirrors: [
         "https://all.api.radio-browser.info",
         "https://de2.api.radio-browser.info"
     ]
 
-    title: qsTr("Sender suchen")
+    title: i18n("Search for stations")
     objectName: "stationSearchDialog"
     modal: true
     parent: Overlay.overlay
     anchors.centerIn: parent
     width: Math.min(560, parent ? parent.width - 24 : 560)
     height: Math.min(440, parent ? parent.height - 24 : 440)
-    standardButtons: Dialog.Close
+    footer: DialogButtonBox {
+        Button {
+            text: i18n("Close")
+            DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
+        }
+    }
     onOpened: searchField.forceActiveFocus()
     onClosed: {
         if (dialog.request) {
             dialog.cancelRequest()
-            dialog.message = qsTr("Suche abgebrochen.")
+            dialog.message = i18n("Search canceled.")
         }
     }
     Component.onDestruction: dialog.cancelRequest()
@@ -42,13 +47,13 @@ Dialog {
         }
 
         dialog.results = []
-        dialog.message = qsTr("Suche läuft …")
+        dialog.message = i18n("Searching…")
         dialog.searchMirror(term, 0)
     }
 
     function searchMirror(term, mirrorIndex) {
         if (mirrorIndex >= dialog.mirrors.length) {
-            dialog.message = qsTr("Radio Browser ist gerade nicht erreichbar. Bitte versuche es später erneut.")
+            dialog.message = i18n("Radio Browser is currently unavailable. Please try again later.")
             return
         }
 
@@ -81,7 +86,7 @@ Dialog {
                     return
                 }
                 dialog.cancelRequest()
-                dialog.message = dialog.results.length ? "" : qsTr("Keine passenden Sender gefunden.")
+                dialog.message = dialog.results.length ? "" : i18n("No matching stations found.")
             }
             timeout.start()
             pending.send()
@@ -125,7 +130,7 @@ Dialog {
             const details = [station.country, station.codec]
                 .filter(value => typeof value === "string" && value.trim())
             if (Number.isFinite(station.bitrate) && station.bitrate > 0) {
-                details.push(qsTr("%1 kbit/s").arg(station.bitrate))
+                details.push(i18n("%1 kbit/s", station.bitrate))
             }
             results.push({ name: name, url: url, originalUrl: originalUrl, details: details.join(" · ") })
         }
@@ -151,15 +156,15 @@ Dialog {
                 id: searchField
                 objectName: "stationSearchField"
                 Layout.fillWidth: true
-                placeholderText: qsTr("Sendername eingeben")
-                Accessible.name: qsTr("Sendername")
+                placeholderText: i18n("Enter station name")
+                Accessible.name: i18n("Station name")
                 maximumLength: 120
                 onAccepted: dialog.search()
             }
 
             Button {
                 objectName: "submitStationSearchButton"
-                text: qsTr("Suchen")
+                text: i18n("Search")
                 enabled: searchField.text.trim().length >= 2 && !dialog.request
                 onClicked: dialog.search()
             }
@@ -213,7 +218,7 @@ Dialog {
 
                     Button {
                         objectName: "acceptStationButton"
-                        text: resultRow.alreadyAdded ? qsTr("Schon in der Liste") : qsTr("Übernehmen")
+                        text: resultRow.alreadyAdded ? i18n("Already in the list") : i18n("Add")
                         enabled: !resultRow.alreadyAdded
                         onClicked: dialog.stationSelected(resultRow.modelData.name, resultRow.modelData.url)
                     }
@@ -223,7 +228,7 @@ Dialog {
 
         Label {
             Layout.fillWidth: true
-            text: qsTr("Quelle: Radio Browser")
+            text: i18n("Source: Radio Browser")
             opacity: 0.65
         }
     }

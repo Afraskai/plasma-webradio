@@ -125,6 +125,41 @@ KCM.SimpleKCM {
         syncStore()
     }
 
+    function moveStation(from, to) {
+        if (from < 0 || from >= stationModel.count || to < 0 || to >= stationModel.count || from === to) {
+            return
+        }
+        stationModel.move(from, to, 1)
+        syncStore()
+    }
+
+    function sortStationsByName() {
+        const currentOrder = []
+        for (let index = 0; index < stationModel.count; ++index) {
+            currentOrder.push({ index: index, name: stationModel.get(index).name.trim().toLocaleLowerCase() })
+        }
+        const sortedOrder = currentOrder.slice().sort((first, second) => {
+            if (first.name === "") {
+                return second.name === "" ? first.index - second.index : 1
+            }
+            if (second.name === "") {
+                return -1
+            }
+            return first.name.localeCompare(second.name) || first.index - second.index
+        })
+
+        // Move the existing rows so each station keeps its fields and any draft row stays editable.
+        for (let index = 0; index < sortedOrder.length; ++index) {
+            const from = currentOrder.indexOf(sortedOrder[index], index)
+            if (from !== index) {
+                stationModel.move(from, index, 1)
+                currentOrder.splice(from, 1)
+                currentOrder.splice(index, 0, sortedOrder[index])
+            }
+        }
+        syncStore()
+    }
+
     Component.onCompleted: loadFromText()
 
     Connections {
@@ -149,7 +184,7 @@ KCM.SimpleKCM {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             opacity: 0.75
-            text: "Ein Sender pro Zeile: Name | Stream-URL | Farbe. Ein Haken bedeutet, dass der Sender im Widget erscheint. Über „Sender suchen …“ kannst du Streams direkt aus Radio Browser übernehmen."
+            text: i18n("Each row contains a station name, stream URL and color. Checked stations appear in the widget. Use “Search for stations…” to add streams from Radio Browser.")
         }
 
         Repeater {
@@ -177,14 +212,14 @@ KCM.SimpleKCM {
 
                     Accessible.name: stationRow.model.name
                     ToolTip.visible: hovered
-                    ToolTip.text: checked ? "Sender deaktivieren" : "Sender aktivieren"
+                    ToolTip.text: checked ? i18n("Disable station") : i18n("Enable station")
                 }
 
                 TextField {
                     id: nameField
                     Layout.fillWidth: true
                     Layout.minimumWidth: 80
-                    placeholderText: "Name"
+                    placeholderText: i18n("Name")
                     text: model.name
                     opacity: stationRow.stationDisabled ? 0.45 : 1
                     onEditingFinished: cfgRoot.updateRow(index, "name", text)
@@ -209,13 +244,35 @@ KCM.SimpleKCM {
                     onEditingFinished: cfgRoot.updateRow(index, "color", text)
                 }
 
+                ToolButton {
+                    objectName: "moveStationUpButton"
+                    Layout.preferredWidth: 28
+                    text: "\u2191"
+                    enabled: stationRow.index > 0
+                    Accessible.name: i18n("Move station up")
+                    ToolTip.visible: hovered
+                    ToolTip.text: Accessible.name
+                    onClicked: cfgRoot.moveStation(stationRow.index, stationRow.index - 1)
+                }
+
+                ToolButton {
+                    objectName: "moveStationDownButton"
+                    Layout.preferredWidth: 28
+                    text: "\u2193"
+                    enabled: stationRow.index < stationModel.count - 1
+                    Accessible.name: i18n("Move station down")
+                    ToolTip.visible: hovered
+                    ToolTip.text: Accessible.name
+                    onClicked: cfgRoot.moveStation(stationRow.index, stationRow.index + 1)
+                }
+
                 Button {
                     objectName: "removeStationButton"
                     Layout.preferredWidth: 32
                     text: "−"
                     opacity: stationRow.stationDisabled ? 0.45 : 1
                     ToolTip.visible: hovered
-                    ToolTip.text: "Sender entfernen"
+                    ToolTip.text: i18n("Remove station")
                     onClicked: cfgRoot.removeStation(stationRow.index)
                 }
             }
@@ -228,14 +285,21 @@ KCM.SimpleKCM {
 
             Button {
                 objectName: "searchStationButton"
-                text: "Sender suchen …"
+                text: i18n("Search for stations…")
                 onClicked: stationSearch.open()
             }
 
             Button {
                 objectName: "addStationButton"
-                text: "+ Sender hinzufügen"
+                text: i18n("+ Add station")
                 onClicked: cfgRoot.addStation("", "")
+            }
+
+            Button {
+                objectName: "sortStationsButton"
+                text: i18n("Sort A–Z")
+                enabled: stationModel.count > 1
+                onClicked: cfgRoot.sortStationsByName()
             }
         }
 
@@ -248,14 +312,14 @@ KCM.SimpleKCM {
         CheckBox {
             id: animCheck
             Layout.fillWidth: true
-            text: "Animation bei Wiedergabe"
+            text: i18n("Animate during playback")
         }
 
         Label {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             opacity: 0.6
-            text: "Die Lautstärke wird direkt im Widget eingestellt und gilt nur für dieses Widget. Stream-Adressen können sich ändern – dann hier anpassen."
+            text: i18n("Volume is set directly in the widget and only affects this widget. If a stream URL changes, update it here.")
         }
 
         // Sorgt unten für Luft, damit der Rahmen der letzten Zeile nicht

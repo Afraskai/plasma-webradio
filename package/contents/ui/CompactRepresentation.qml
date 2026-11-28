@@ -11,6 +11,7 @@ Item {
     property bool connecting: false
     property bool animations: true
     property string trackTitle: ""
+    property string statusText: ""
 
     signal toggleRequested()
     signal cycleRequested(int delta)
@@ -89,7 +90,7 @@ Item {
 
         Text {
             Layout.fillWidth: true
-            text: root.station ? root.station.name : "Webradio"
+            text: root.station ? root.station.name : i18n("Webradio")
             color: root.animated ? "#ffffff" : "#e5e7eb"
             font.bold: true
             font.pixelSize: 11
@@ -111,8 +112,7 @@ Item {
             }
         }
 
-        ToolTip.visible: hovered
-        ToolTip.text: (root.station ? root.station.name : "Webradio") +
-                      (root.playing ? " · LIVE" : (root.connecting ? " · Verbinde …" : " · Bereit"))
+        ToolTip.visible: containsMouse
+        ToolTip.text: i18n("%1 · %2", root.station ? root.station.name : i18n("Webradio"), root.statusText)
     }
 }

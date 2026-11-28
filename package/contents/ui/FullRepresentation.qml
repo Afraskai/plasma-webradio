@@ -12,9 +12,10 @@ Item {
     property bool connecting: false
     property bool animations: true
     property string trackTitle: ""
-    property string statusText: "Bereit"
+    property string statusText: ""
     property int volume: 60
     property bool muted: false
+    readonly property string volumeText: i18n("%1%", root.volume)
     readonly property color playbackAccent: root.playing ? "#22c55e"
                                             : (root.connecting ? "#f59e0b" : "#8b93a1")
 
@@ -109,7 +110,7 @@ Item {
                 spacing: 0
 
                 Text {
-                    text: "Webradio"
+                    text: i18n("Webradio")
                     color: "#e5e7eb"
                     font.bold: true
                     font.pixelSize: 17
@@ -144,7 +145,7 @@ Item {
                     onClicked: root.configureRequested()
 
                     ToolTip.visible: containsMouse
-                    ToolTip.text: "Sender verwalten …"
+                    ToolTip.text: i18n("Manage stations…")
                 }
             }
         }
@@ -177,7 +178,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.topMargin: 8
                     visible: root.stations.length === 0
-                    text: "Keine aktiven Sender. Über das Zahnrad kannst du Sender suchen, hinzufügen oder aktivieren."
+                    text: i18n("No active stations. Use the settings button to find, add or enable stations.")
                     color: "#8b93a1"
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
@@ -291,14 +292,14 @@ Item {
                     }
 
                     ToolTip.visible: containsMouse
-                    ToolTip.text: "Lautstärke: " + root.volume + " %"
+                    ToolTip.text: i18n("Volume: %1", root.volumeText)
                 }
             }
 
             Text {
                 Layout.preferredWidth: 42
                 horizontalAlignment: Text.AlignRight
-                text: Math.round(root.volume) + " %"
+                text: root.volumeText
                 color: root.muted ? "#8b93a1" : "#e5e7eb"
                 font.pixelSize: 12
             }

@@ -5,11 +5,10 @@ set -euo pipefail
 # und startet plasmashell neu, damit das Widget in der Liste erscheint.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PACKAGE_DIR="$SCRIPT_DIR/package"
 ID="org.webradio.plasmoid"
 
-if [ ! -f "$PACKAGE_DIR/metadata.json" ]; then
-    echo "Fehler: Paket nicht gefunden unter $PACKAGE_DIR" >&2
+if [ ! -f "$SCRIPT_DIR/package/metadata.json" ]; then
+    echo "Fehler: Paket nicht gefunden unter $SCRIPT_DIR/package" >&2
     exit 1
 fi
 
@@ -18,11 +17,14 @@ if ! command -v kpackagetool6 >/dev/null 2>&1; then
     exit 1
 fi
 
+source "$SCRIPT_DIR/package-common.sh"
+stage_package "$SCRIPT_DIR"
+
 echo ">> Installiere/Aktualisiere $ID ..."
-if kpackagetool6 --type Plasma/Applet --install "$PACKAGE_DIR" 2>/dev/null; then
+if kpackagetool6 --type Plasma/Applet --install "$STAGED_PACKAGE_DIR" 2>/dev/null; then
     echo ">> Neu installiert."
 else
-    kpackagetool6 --type Plasma/Applet --upgrade "$PACKAGE_DIR"
+    kpackagetool6 --type Plasma/Applet --upgrade "$STAGED_PACKAGE_DIR"
     echo ">> Aktualisiert."
 fi
 

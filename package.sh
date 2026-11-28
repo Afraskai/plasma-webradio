@@ -19,17 +19,17 @@ if [ ! -f "package/metadata.json" ]; then
     exit 1
 fi
 
-rm -f "$NAME_OUT"
+source "$SCRIPT_DIR/package-common.sh"
+stage_package "$SCRIPT_DIR"
 
 # Das Archiv enthaelt metadata.json + contents/ an der Wurzel (KPackage-Konvention)
 # ZIP erzeugen mit python3 (kein zip-Binary vorausgesetzt)
-python3 - <<'PY' "$NAME_OUT"
+python3 - "$NAME_OUT" "$STAGED_PACKAGE_DIR" <<'PY'
 import os
 import sys
 import zipfile
 
-out = sys.argv[1]
-pkg_dir = os.path.join(os.getcwd(), "package")
+out, pkg_dir = sys.argv[1:]
 
 files = []
 for root, _dirs, names in os.walk(pkg_dir):

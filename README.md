@@ -9,6 +9,7 @@ Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer
 
 - Sender als farbige Balken: **Klick auf einen Balken = Play/Stop**
 - Sender beliebig hinzufügen, entfernen und umfärben (Einstellungsdialog)
+- Sender in den Einstellungen manuell oder alphabetisch sortieren
 - Sender einzeln aktivieren oder deaktivieren; keine voreingestellten Sender
 - Lautstärke-Regler direkt im Widget (gilt nur für dieses Widget)
 - Stummschaltung
@@ -16,6 +17,7 @@ Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer
   und langsam scrollender Songtitel (falls der Stream Metadaten liefert)
 - Widget-Höhe passt sich der Anzahl der Sender an
 - Kompakte Panel-Ansicht: Klick = Play/Stop, Mausrad = Sender wechseln
+- Deutsche und englische Oberfläche, passend zur bevorzugten Sprache von Plasma
 - Kein Autoplay nach dem Anmelden
 
 ## Voraussetzungen
@@ -25,6 +27,7 @@ Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer
   - Arch Linux: `qt6-multimedia`, `qt6-multimedia-ffmpeg`
   - Debian / Ubuntu: `qml6-module-qtmultimedia` (plus Multimedia-Backend)
 - Für die Kommandozeilen-Installation: `kpackagetool6` (aus `kpackage-tools`)
+- Für `package.sh` und `install.sh`: `msgfmt` (aus `gettext`)
 - Für `package.sh`: `python3`
 
 ## Installation
@@ -64,7 +67,11 @@ Installiert oder aktualisiert das Paket für den aktuellen Benutzer und startet
 | Haken in der Zeile | Jeden Sender einzeln für das Widget aktivieren oder deaktivieren |
 | `Sender suchen …` | Nach Sendernamen suchen und Treffer aus Radio Browser übernehmen |
 | `+ Sender hinzufügen` / `−` | Zeilen hinzufügen oder entfernen |
+| `↑` / `↓` | Einen Sender in der Liste nach oben oder unten verschieben |
+| `A–Z sortieren` | Sender nach Namen sortieren |
 | Animation bei Wiedergabe | Equalizer, Animation des Notensymbols und Lauftext abschalten |
+
+Die Reihenfolge erscheint nach **Anwenden** oder **OK** auch im Widget.
 
 **Sendersuche:** Erst bei Klick auf **Suchen** oder per Enter wird der Suchbegriff
 an die [kostenlose Radio-Browser-API](https://api.radio-browser.info/) gesendet.
@@ -93,6 +100,9 @@ ausgegraute Zeile in den Einstellungen und erscheint nicht mehr im Widget.
 
 ## Hinweise
 
+- Die Sprache stellst du in den Plasma-Systemeinstellungen unter **Region und
+  Sprache** ein. Wenn keine unterstützte Sprache gewählt ist, erscheint das
+  Widget auf Englisch. Sendernamen und Musiktitel werden nicht übersetzt.
 - Die Widget-Höhe folgt der Senderanzahl (breiter wird das Widget dabei nicht):
   Sender hinzufügen lässt es wachsen, entfernen schrumpft es wieder.
 - Webradio-Streams sind Live-Streams: Es gibt keine Zeitleiste und kein Spulen.
@@ -110,8 +120,7 @@ package/
 └── contents/
     ├── config/
     │   ├── main.xml
-    │   ├── config.qml
-    │   └── config/ConfigGeneral.qml
+    │   └── config.qml
     └── ui/
         ├── main.qml
         ├── stationStorage.js
@@ -120,8 +129,14 @@ package/
         ├── CompactRepresentation.qml
         ├── StationBar.qml
         ├── Equalizer.qml
-        └── SongTicker.qml
+        ├── SongTicker.qml
+        └── config/
+            ├── ConfigGeneral.qml
+            └── StationSearchDialog.qml
 ```
+
+Englische Texte stehen in den QML-Dateien. Deutsche Übersetzungen pflegst du in
+`translations/de.po`; beide Installationswege packen sie automatisch ins Widget.
 
 ## Lizenz
 
