@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Erzeugt eine .plasmoid-Datei fuer die GUI-Installation:
 #   Bearbeitungsmodus -> Miniprogramme hinzufuegen -> Neue Widgets herunterladen
-#   -> "Installieren aus lokaler Datei" -> plasma-webradio-v0.1.0.plasmoid waehlen
+#   -> "Installieren aus lokaler Datei" -> plasma-webradio-v0.2.0.plasmoid waehlen
 #
 # Wichtig: Eine .plasmoid-Datei ist ein ZIP-Archiv (KDE-Mime "application/x-plasma"
 # ist <sub-class-of application/zip>). tar/tar.gz wird von KPackage NICHT akzeptiert.
@@ -11,7 +11,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-VERSION="0.1.0"
+VERSION="0.2.0"
 NAME_OUT="plasma-webradio-v${VERSION}.plasmoid"
 
 if [ ! -f "package/metadata.json" ]; then
