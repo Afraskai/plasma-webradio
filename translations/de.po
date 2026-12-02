@@ -40,11 +40,17 @@ msgstr "Audioausgabe"
 msgid "Audio output: %1"
 msgstr "Audioausgabe: %1"
 
+msgid "Classic"
+msgstr "Klassisch"
+
 msgid "Close"
 msgstr "Schließen"
 
 msgid "Connecting…"
 msgstr "Verbinde …"
+
+msgid "Design"
+msgstr "Design"
 
 msgid "Disable station"
 msgstr "Sender deaktivieren"
@@ -72,6 +78,27 @@ msgstr "Fehler"
 
 msgid "General"
 msgstr "Allgemein"
+
+msgid "Glass"
+msgstr "Glas"
+
+msgid ""
+"Glass follows your Plasma theme. Background blur and transparency depend on "
+"your Plasma theme and system settings."
+msgstr ""
+"Glas nutzt die Farben deines Plasma-Stils. Hintergrundunschärfe und "
+"Transparenz hängen vom Plasma-Stil und den Systemeinstellungen ab."
+
+msgid "Glass transparency"
+msgstr "Glas-Transparenz"
+
+msgid ""
+"Higher values reveal more of the background. Only the inner surfaces change; "
+"the outer Plasma frame and blur stay unchanged."
+msgstr ""
+"Höhere Werte lassen den Hintergrund stärker durchscheinen. Nur die inneren "
+"Flächen ändern sich; der äußere Plasma-Rahmen und seine Unschärfe bleiben "
+"unverändert."
 
 msgid "LIVE"
 msgstr "LIVE"

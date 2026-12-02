@@ -11,6 +11,8 @@ Item {
     property bool playing: false
     property bool connecting: false
     property bool animations: true
+    property bool glassStyle: true
+    property int glassTransparency: 30
     property string trackTitle: ""
     property string statusText: ""
     property int volume: 60
@@ -19,8 +21,9 @@ Item {
     property string audioDeviceId: ""
     property string audioDeviceLabel: ""
     readonly property string volumeText: i18n("%1%", root.volume)
-    readonly property color playbackAccent: root.playing ? "#22c55e"
-                                            : (root.connecting ? "#f59e0b" : "#8b93a1")
+    readonly property color playbackAccent: root.playing
+                                            ? (root.glassStyle ? widgetStyle.accent : "#22c55e")
+                                            : (root.connecting ? "#f59e0b" : widgetStyle.secondaryText)
 
     signal toggleRequested(int index)
     signal setVolumeRequested(int value)
@@ -38,12 +41,18 @@ Item {
     Layout.preferredWidth: 320
     Layout.preferredHeight: root.autoPreferredHeight ? root.preferredAppletHeight : 220
 
+    WidgetStyle {
+        id: widgetStyle
+        glass: root.glassStyle
+        glassTransparency: root.glassTransparency
+    }
+
     Rectangle {
         anchors.fill: parent
         radius: 14
-        color: "#0e1116"
+        color: widgetStyle.widgetBackground
         border.width: 1
-        border.color: "#1b2430"
+        border.color: widgetStyle.widgetBorder
     }
 
     ColumnLayout {
@@ -60,8 +69,8 @@ Item {
                 id: noteTile
                 Layout.preferredWidth: 30
                 Layout.preferredHeight: 30
-                radius: 9
-                color: "#171e2a"
+                radius: widgetStyle.noteRadius
+                color: widgetStyle.noteBackground
 
                 readonly property bool breathe: root.playing && root.animations
                 property real glowStrength: 0.24
@@ -115,7 +124,7 @@ Item {
 
                 Text {
                     text: i18n("Plasma WebRadio")
-                    color: "#e5e7eb"
+                    color: widgetStyle.text
                     font.bold: true
                     font.pixelSize: 17
                 }
@@ -137,7 +146,7 @@ Item {
                     anchors.centerIn: parent
                     text: "⚙"
                     font.pixelSize: 15
-                    color: gearArea.containsMouse ? "#e5e7eb" : "#8b93a1"
+                    color: gearArea.containsMouse ? widgetStyle.text : widgetStyle.secondaryText
                 }
 
                 MouseArea {
@@ -157,7 +166,7 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
-            color: "#1b2430"
+            color: widgetStyle.separator
         }
 
         Flickable {
@@ -183,7 +192,7 @@ Item {
                     Layout.topMargin: 8
                     visible: root.stations.length === 0
                     text: i18n("No active stations. Use the settings button to find, add or enable stations.")
-                    color: "#8b93a1"
+                    color: widgetStyle.secondaryText
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
                 }
@@ -198,6 +207,8 @@ Item {
                         playing: root.playing
                         connecting: root.connecting
                         animations: root.animations
+                        glassStyle: root.glassStyle
+                        glassTransparency: root.glassTransparency
                         titleText: active ? root.trackTitle : ""
                         onToggled: root.toggleRequested(index)
                     }
@@ -208,7 +219,7 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
-            color: "#1b2430"
+            color: widgetStyle.separator
         }
 
         RowLayout {
@@ -224,7 +235,7 @@ Item {
                     anchors.centerIn: parent
                     text: root.muted ? "🔇" : "🔊"
                     font.pixelSize: 15
-                    color: speakerArea.containsMouse || devicePopup.opened ? "#e5e7eb" : "#8b93a1"
+                    color: speakerArea.containsMouse || devicePopup.opened ? widgetStyle.text : widgetStyle.secondaryText
                 }
 
                 MouseArea {
@@ -249,10 +260,10 @@ Item {
                     closePolicy: Popup.CloseOnPressOutside | Popup.CloseOnEscape
 
                     background: Rectangle {
-                        color: "#151b24"
+                        color: widgetStyle.popupBackground
                         border.width: 1
-                        border.color: "#2a3442"
-                        radius: 8
+                        border.color: widgetStyle.popupBorder
+                        radius: widgetStyle.popupRadius
                     }
 
                     contentItem: ColumnLayout {
@@ -264,7 +275,7 @@ Item {
                             Layout.topMargin: 7
                             Layout.bottomMargin: 3
                             text: i18n("Audio output")
-                            color: "#8b93a1"
+                            color: widgetStyle.secondaryText
                             font.bold: true
                             font.pixelSize: 11
                         }
@@ -283,8 +294,8 @@ Item {
                                 Rectangle {
                                     anchors.fill: parent
                                     radius: 5
-                                    color: deviceRow.selected ? "#1d2b39"
-                                         : (deviceArea.containsMouse ? "#1a222d" : "transparent")
+                                    color: deviceRow.selected ? widgetStyle.popupSelected
+                                         : (deviceArea.containsMouse ? widgetStyle.popupHover : "transparent")
                                 }
 
                                 RowLayout {
@@ -296,7 +307,7 @@ Item {
                                     Text {
                                         Layout.fillWidth: true
                                         text: deviceRow.modelData.name
-                                        color: deviceRow.selected ? "#00d4ff" : "#e5e7eb"
+                                        color: deviceRow.selected ? widgetStyle.accent : widgetStyle.text
                                         font.pixelSize: 12
                                         elide: Text.ElideRight
                                     }
@@ -304,7 +315,7 @@ Item {
                                     Text {
                                         visible: deviceRow.selected
                                         text: "✓"
-                                        color: "#00d4ff"
+                                        color: widgetStyle.accent
                                         font.pixelSize: 12
                                     }
                                 }
@@ -326,7 +337,7 @@ Item {
                             Layout.fillWidth: true
                             visible: root.audioDevices.length <= 1
                             text: i18n("No audio devices found.")
-                            color: "#8b93a1"
+                            color: widgetStyle.secondaryText
                             font.pixelSize: 11
                             wrapMode: Text.WordWrap
                         }
@@ -336,7 +347,7 @@ Item {
                             Layout.leftMargin: 6
                             Layout.rightMargin: 6
                             Layout.preferredHeight: 1
-                            color: "#2a3442"
+                            color: widgetStyle.popupBorder
                         }
 
                         Item {
@@ -348,7 +359,7 @@ Item {
                                 anchors.leftMargin: 9
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: root.muted ? i18n("Unmute") : i18n("Mute")
-                                color: muteArea.containsMouse ? "#e5e7eb" : "#8b93a1"
+                                color: muteArea.containsMouse ? widgetStyle.text : widgetStyle.secondaryText
                                 font.pixelSize: 12
                             }
 
@@ -380,13 +391,13 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     height: 4
                     radius: 2
-                    color: "#1e2730"
+                    color: widgetStyle.sliderTrack
 
                     Rectangle {
                         width: parent.width * volumeControl.fraction
                         height: parent.height
                         radius: 2
-                        color: root.muted ? "#4b5563" : "#00d4ff"
+                        color: root.muted ? widgetStyle.mutedAccent : widgetStyle.accent
                     }
                 }
 
@@ -398,9 +409,9 @@ Item {
                     width: 14
                     height: 14
                     radius: 7
-                    color: root.muted ? "#8b93a1" : "#e5e7eb"
+                    color: root.muted ? widgetStyle.secondaryText : widgetStyle.text
                     border.width: 1
-                    border.color: "#0e1116"
+                    border.color: widgetStyle.knobBorder
                 }
 
                 MouseArea {
@@ -442,7 +453,7 @@ Item {
                 Layout.preferredWidth: 42
                 horizontalAlignment: Text.AlignRight
                 text: root.volumeText
-                color: root.muted ? "#8b93a1" : "#e5e7eb"
+                color: root.muted ? widgetStyle.secondaryText : widgetStyle.text
                 font.pixelSize: 12
             }
         }

@@ -15,6 +15,13 @@ PlasmoidItem {
     property string errorText: ""
     property bool animations: Plasmoid.configuration.animations
     property string audioDeviceId: Plasmoid.configuration.audioDevice || ""
+    readonly property bool glassStyle: Plasmoid.configuration.visualStyle !== "classic"
+    readonly property int glassTransparency: {
+        const configuredValue = Number(Plasmoid.configuration.glassTransparency)
+        return Number.isFinite(configuredValue)
+            ? Math.max(0, Math.min(100, Math.round(configuredValue)))
+            : 30
+    }
 
     readonly property bool onDesktop: Plasmoid.formFactor === PlasmaCore.Types.Planar
     property bool stationsLoaded: false
@@ -104,7 +111,15 @@ PlasmoidItem {
         return i18n("%1 · %2 · %3", name, root.statusText, volumeText);
     }
 
-    Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
+    Plasmoid.backgroundHints: root.onDesktop && root.glassStyle
+                              ? PlasmaCore.Types.StandardBackground
+                              : PlasmaCore.Types.NoBackground
+
+    onGlassStyleChanged: {
+        if (root.onDesktop && root.stationsLoaded) {
+            Qt.callLater(root.resizeDesktopHeight)
+        }
+    }
 
     preferredRepresentation: root.onDesktop
                              ? fullRepresentation : compactRepresentation
@@ -267,6 +282,8 @@ PlasmoidItem {
         playing: root.playing
         connecting: root.connecting
         animations: root.animations
+        glassStyle: root.glassStyle
+        glassTransparency: root.glassTransparency
         trackTitle: root.trackTitle
         statusText: root.statusText
         onToggleRequested: root.toggle(root.currentIndex)
@@ -286,6 +303,8 @@ PlasmoidItem {
         playing: root.playing
         connecting: root.connecting
         animations: root.animations
+        glassStyle: root.glassStyle
+        glassTransparency: root.glassTransparency
         trackTitle: root.trackTitle
         statusText: root.statusText
         volume: Plasmoid.configuration.volume

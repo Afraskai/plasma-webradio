@@ -11,7 +11,7 @@ Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer
 
 ### Hauptansicht
 
-![Plasma WebRadio mit Senderliste und Lautstärkeregler](images/webradio_main.png)
+![Plasma WebRadio mit Senderliste und Lautstärkeregler](images/webradio_main_glass.png)
 
 ### Einstellungen
 
@@ -30,10 +30,13 @@ Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer
 - Lautstärke-Regler direkt im Widget (gilt nur für dieses Widget)
 - Ausgabegerät im Widget wählbar (Klick auf das Lautsprechersymbol), inklusive
   Stummschaltung; Auswahl bleibt nach einem Neustart erhalten
-- Dezent animierte Wiedergabe: sanft atmender Equalizer und grün leuchtendes Notensymbol
-  und langsam scrollender Songtitel (falls der Stream Metadaten liefert)
+- Dezent animierte Wiedergabe: sanft atmender Equalizer, ein Notensymbol mit
+  dezentem Leuchten in der Plasma-Akzentfarbe (im Klassisch-Modus grün) und
+  langsam scrollender Songtitel (falls der Stream Metadaten liefert)
 - Widget-Höhe passt sich der Anzahl der Sender an
 - Kompakte Panel-Ansicht: Klick = Play/Stop, Mausrad = Sender wechseln
+- Umschaltbares Design: **Glas** (Standard) nutzt Plasma-Farben und native
+  Hintergrundeffekte; **Klassisch** stellt das bisherige dunkle Aussehen wieder her
 - Deutsche und englische Oberfläche, passend zur bevorzugten Sprache von Plasma
 - Kein Autoplay nach dem Anmelden
 
@@ -97,9 +100,14 @@ Das Paket wird im Projektverzeichnis abgelegt.
 | `+ Sender hinzufügen` / `−` | Zeilen hinzufügen oder entfernen |
 | `↑` / `↓` | Einen Sender in der Liste nach oben oder unten verschieben |
 | `A–Z sortieren` | Sender nach Namen sortieren |
+| Design | **Glas** (Standard) folgt dem Plasma-Stil; **Klassisch** stellt das bisherige dunkle Design wieder her |
+| Glas-Transparenz | Stellt die inneren Glasflächen von 0 bis 100 % ein; höhere Werte lassen den Hintergrund stärker durchscheinen |
 | Animation bei Wiedergabe | Equalizer, Animation des Notensymbols und Lauftext abschalten |
 
 Die Reihenfolge erscheint nach **Anwenden** oder **OK** auch im Widget.
+Beim Glas-Design hängen Hintergrundunschärfe, Transparenz und der äußere Rahmen
+vom Plasma-Stil und den Systemeinstellungen ab. Die kompakte Panel-Ansicht nutzt
+eine semitransparente Fläche über dem Panel-Hintergrund.
 
 **Sendersuche:** Erst bei Klick auf **Suchen** oder per Enter wird der Suchbegriff
 an die [kostenlose Radio-Browser-API](https://api.radio-browser.info/) gesendet.
@@ -161,6 +169,7 @@ package/
         ├── FullRepresentation.qml
         ├── CompactRepresentation.qml
         ├── StationBar.qml
+        ├── WidgetStyle.qml
         ├── Equalizer.qml
         ├── SongTicker.qml
         └── config/

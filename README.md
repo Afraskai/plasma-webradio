@@ -11,7 +11,7 @@ process and is not tied to a particular machine or user account.
 
 ### Main View
 
-![Plasma WebRadio with a station list and volume control](images/webradio_main.png)
+![Plasma WebRadio with a station list and volume control](images/webradio_main_glass.png)
 
 ### Settings
 
@@ -30,10 +30,13 @@ process and is not tied to a particular machine or user account.
 - Adjust volume directly in the widget without affecting system volume
 - Select the audio output device by clicking the speaker icon, including mute;
   the selection survives a restart
-- Subtle playback animations: a pulsing equalizer, a glowing green note icon,
-  and a slowly scrolling track title when the stream provides one
+- Subtle playback animations: a pulsing equalizer, a note icon glowing in the
+  Plasma accent color (green in Classic mode), and a slowly scrolling track
+  title when the stream provides one
 - The widget height adjusts to the number of stations
 - Compact panel view: click to play or stop, scroll to switch stations
+- Switchable design: **Glass** (default) follows Plasma colors and native
+  background effects; **Classic** restores the original dark appearance
 - English and German interface, based on your preferred Plasma language
 - No autoplay after login
 
@@ -96,9 +99,14 @@ right-click the widget, open its settings, and select **General**.
 | **+ Add station** / remove button | Adds or removes rows |
 | Up / down buttons | Move a station up or down in the list |
 | **Sort A-Z** | Sorts stations by name |
+| **Design** | **Glass** (default) follows your Plasma theme; **Classic** restores the original dark appearance |
+| **Glass transparency** | Adjusts the inner glass surfaces from 0 to 100%; higher values reveal more of the background |
 | **Animate during playback** | Toggles the equalizer, note icon animation, and scrolling text |
 
 The widget uses the new order after you select **Apply** or **OK**.
+In Glass mode, blur, transparency, and the outer frame depend on your Plasma
+theme and system settings. The compact panel view uses a translucent surface
+over the panel background.
 
 **Station search:** Your search term is sent to the
 [free Radio Browser API](https://api.radio-browser.info/) only when you select
@@ -162,6 +170,7 @@ package/
         ├── FullRepresentation.qml
         ├── CompactRepresentation.qml
         ├── StationBar.qml
+        ├── WidgetStyle.qml
         ├── Equalizer.qml
         ├── SongTicker.qml
         └── config/

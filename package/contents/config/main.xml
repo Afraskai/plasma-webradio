@@ -24,6 +24,12 @@
     <entry name="animations" type="Bool">
       <default>true</default>
     </entry>
+    <entry name="visualStyle" type="String">
+      <default>glass</default>
+    </entry>
+    <entry name="glassTransparency" type="Int">
+      <default>30</default>
+    </entry>
     <entry name="disabledPresets" type="String">
       <default></default>
     </entry>

@@ -11,6 +11,8 @@ KCM.SimpleKCM {
 
     property alias cfg_stations: stationStore.text
     property alias cfg_animations: animCheck.checked
+    property string cfg_visualStyle: "glass"
+    property int cfg_glassTransparency: 30
     // Der bestehende Konfigurationsschlüssel speichert die URLs aller deaktivierten Sender.
     property string cfg_disabledPresets: ""
 
@@ -307,6 +309,62 @@ KCM.SimpleKCM {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
             color: "#1b2430"
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 12
+
+            Label {
+                text: i18n("Design")
+            }
+
+            ComboBox {
+                Layout.fillWidth: true
+                model: [i18n("Classic"), i18n("Glass")]
+                currentIndex: cfgRoot.cfg_visualStyle === "classic" ? 0 : 1
+                onActivated: cfgRoot.cfg_visualStyle = currentIndex === 0 ? "classic" : "glass"
+            }
+        }
+
+        Label {
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            opacity: 0.6
+            text: i18n("Glass follows your Plasma theme. Background blur and transparency depend on your Plasma theme and system settings.")
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 12
+
+            Label {
+                text: i18n("Glass transparency")
+            }
+
+            Slider {
+                id: transparencySlider
+                Layout.fillWidth: true
+                enabled: cfgRoot.cfg_visualStyle !== "classic"
+                from: 0
+                to: 100
+                stepSize: 1
+                value: cfgRoot.cfg_glassTransparency
+                onMoved: cfgRoot.cfg_glassTransparency = value
+            }
+
+            Label {
+                Layout.preferredWidth: 36
+                horizontalAlignment: Text.AlignRight
+                text: i18n("%1%", Math.round(transparencySlider.value))
+            }
+        }
+
+        Label {
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            opacity: 0.6
+            text: i18n("Higher values reveal more of the background. Only the inner surfaces change; the outer Plasma frame and blur stay unchanged.")
         }
 
         CheckBox {

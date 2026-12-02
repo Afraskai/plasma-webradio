@@ -10,6 +10,8 @@ Item {
     property bool playing: false
     property bool connecting: false
     property bool animations: true
+    property bool glassStyle: true
+    property int glassTransparency: 30
     property string trackTitle: ""
     property string statusText: ""
 
@@ -24,17 +26,23 @@ Item {
     readonly property var station: (root.currentIndex >= 0 && root.currentIndex < root.stations.length)
                                    ? root.stations[root.currentIndex] : null
     readonly property color accent: {
-        var c = root.station ? root.station.color : "#00d4ff";
-        return /^#[0-9a-fA-F]{6}$/.test(c) ? c : "#00d4ff";
+        var configuredColor = root.station ? String(root.station.color || "") : "";
+        return /^#[0-9a-fA-F]{6}$/.test(configuredColor) ? configuredColor : widgetStyle.accent;
     }
     readonly property bool animated: root.animations && (root.playing || root.connecting)
+
+    WidgetStyle {
+        id: widgetStyle
+        glass: root.glassStyle
+        glassTransparency: root.glassTransparency
+    }
 
     Rectangle {
         anchors.fill: parent
         radius: Math.min(width, height) / 2.2
-        color: "#0e1116"
+        color: widgetStyle.compactBackground
         border.width: 1
-        border.color: "#1b2430"
+        border.color: widgetStyle.compactBorder
     }
 
     RowLayout {
@@ -91,7 +99,7 @@ Item {
         Text {
             Layout.fillWidth: true
             text: root.station ? root.station.name : i18n("Plasma WebRadio")
-            color: root.animated ? "#ffffff" : "#e5e7eb"
+            color: root.animated ? widgetStyle.strongText : widgetStyle.text
             font.bold: true
             font.pixelSize: 11
             elide: Text.ElideRight
