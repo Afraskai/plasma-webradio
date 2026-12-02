@@ -7,6 +7,8 @@ from your desktop or panel. It uses Qt 6's built-in `MediaPlayer` and
 `AudioOutput` from Qt Multimedia. It needs no external player or background
 process and is not tied to a particular machine or user account.
 
+Available on the [KDE Store](https://store.kde.org/p/2383003/).
+
 ## Screenshots
 
 ### Main View
@@ -52,7 +54,14 @@ process and is not tied to a particular machine or user account.
 
 ## Installation
 
-### Option 1: Graphical Interface (recommended)
+### Option 1: KDE Store (recommended)
+
+Install the widget directly from the
+[KDE Store](https://store.kde.org/p/2383003/), or right-click the desktop and
+choose **Enter Edit Mode → Add Widgets... → Get New Widgets... →
+Download New Plasma Widgets**, then search for **Plasma WebRadio**.
+
+### Option 2: Graphical Interface (local file)
 
 Download the latest `.plasmoid` package from
 [GitHub Releases](https://github.com/Afraskai/plasma-webradio/releases/latest).
@@ -66,7 +75,7 @@ Then:
 
 The widget is then listed as **Plasma WebRadio**.
 
-### Option 2: Command Line (from source)
+### Option 3: Command Line (from source)
 
 ```bash
 ./install.sh

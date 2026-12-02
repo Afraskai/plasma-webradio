@@ -7,6 +7,8 @@ Desktop oder im Panel abspielt. Es nutzt ausschließlich Qt6-Bordmittel
 (`MediaPlayer` / `AudioOutput` aus QtMultimedia) — kein externer Player, kein
 Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer.
 
+Erhältlich im [KDE Store](https://store.kde.org/p/2383003/).
+
 ## Screenshots
 
 ### Hauptansicht
@@ -52,7 +54,15 @@ Hintergrundprozess, keine Abhängigkeit von einem bestimmten Rechner oder Nutzer
 
 ## Installation
 
-### Weg 1: GUI (empfohlen)
+### Weg 1: KDE Store (empfohlen)
+
+Installiere das Widget direkt aus dem
+[KDE Store](https://store.kde.org/p/2383003/) oder wähle per Rechtsklick auf den
+Desktop **Bearbeitungsmodus → Miniprogramme hinzufügen … → Neue Widgets
+herunterladen → Plasma-Miniprogramme herunterladen** und suche nach
+**Plasma WebRadio**.
+
+### Weg 2: GUI (lokale Datei)
 
 Lade das aktuelle `.plasmoid`-Paket unter
 [GitHub Releases](https://github.com/Afraskai/plasma-webradio/releases/latest)
@@ -67,7 +77,7 @@ Danach:
 
 Das Widget erscheint danach unter **Plasma WebRadio**.
 
-### Weg 2: Konsole (aus dem Quellcode)
+### Weg 3: Konsole (aus dem Quellcode)
 
 ```bash
 ./install.sh
