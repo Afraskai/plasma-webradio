@@ -5,6 +5,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.kcmutils as KCM
 import "../stationStorage.js" as StationStorage
+import "../translations.js" as Translations
 
 KCM.SimpleKCM {
     id: cfgRoot
@@ -15,6 +16,17 @@ KCM.SimpleKCM {
     property int cfg_glassTransparency: 30
     // Der bestehende Konfigurationsschlüssel speichert die URLs aller deaktivierten Sender.
     property string cfg_disabledPresets: ""
+    property string cfg_language: "de"
+
+    readonly property string language: String(cfg_language || "de")
+
+    function tr(source) {
+        const args = [language, source]
+        for (let i = 2; i < arguments.length; ++i) {
+            args.push(arguments[i])
+        }
+        return Translations.t.apply(null, args)
+    }
 
     QtObject {
         id: internal
@@ -34,6 +46,7 @@ KCM.SimpleKCM {
 
     StationSearchDialog {
         id: stationSearch
+        language: cfgRoot.language
         existingUrls: StationStorage.parseStations(cfgRoot.cfg_stations, true)
             .map(station => station.url).filter(url => url !== "")
         onStationSelected: function (name, streamUrl) {
@@ -182,11 +195,64 @@ KCM.SimpleKCM {
         anchors.margins: 12
         spacing: 10
 
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 12
+
+            Label {
+                text: cfgRoot.tr("Language")
+            }
+
+            Item {
+                Layout.fillWidth: true
+            }
+
+            Label {
+                text: "Deutsch"
+                opacity: cfgRoot.cfg_language === "en" ? 0.55 : 1
+                font.bold: cfgRoot.cfg_language !== "en"
+            }
+
+            Switch {
+                id: languageSwitch
+                objectName: "languageSwitch"
+                checked: cfgRoot.cfg_language === "en"
+                onCheckedChanged: {
+                    const nextLanguage = checked ? "en" : "de"
+                    if (cfgRoot.cfg_language !== nextLanguage) {
+                        cfgRoot.cfg_language = nextLanguage
+                    }
+                }
+                Accessible.name: cfgRoot.tr("Language")
+                ToolTip.visible: hovered
+                ToolTip.text: cfgRoot.tr("Switch the widget UI between German and English.")
+            }
+
+            Label {
+                text: "English"
+                opacity: cfgRoot.cfg_language === "en" ? 1 : 0.55
+                font.bold: cfgRoot.cfg_language === "en"
+            }
+        }
+
+        Label {
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            opacity: 0.6
+            text: cfgRoot.tr("Switch the widget UI between German and English.")
+        }
+
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 1
+            color: "#1b2430"
+        }
+
         Label {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             opacity: 0.75
-            text: i18n("Each row contains a station name, stream URL and color. Checked stations appear in the widget. Use “Search for stations…” to add streams from Radio Browser.")
+            text: cfgRoot.tr("Each row contains a station name, stream URL and color. Checked stations appear in the widget. Use “Search for stations…” to add streams from Radio Browser.")
         }
 
         Repeater {
@@ -214,14 +280,14 @@ KCM.SimpleKCM {
 
                     Accessible.name: stationRow.model.name
                     ToolTip.visible: hovered
-                    ToolTip.text: checked ? i18n("Disable station") : i18n("Enable station")
+                    ToolTip.text: checked ? cfgRoot.tr("Disable station") : cfgRoot.tr("Enable station")
                 }
 
                 TextField {
                     id: nameField
                     Layout.fillWidth: true
                     Layout.minimumWidth: 80
-                    placeholderText: i18n("Name")
+                    placeholderText: cfgRoot.tr("Name")
                     text: model.name
                     opacity: stationRow.stationDisabled ? 0.45 : 1
                     onEditingFinished: cfgRoot.updateRow(index, "name", text)
@@ -251,7 +317,7 @@ KCM.SimpleKCM {
                     Layout.preferredWidth: 28
                     text: "\u2191"
                     enabled: stationRow.index > 0
-                    Accessible.name: i18n("Move station up")
+                    Accessible.name: cfgRoot.tr("Move station up")
                     ToolTip.visible: hovered
                     ToolTip.text: Accessible.name
                     onClicked: cfgRoot.moveStation(stationRow.index, stationRow.index - 1)
@@ -262,7 +328,7 @@ KCM.SimpleKCM {
                     Layout.preferredWidth: 28
                     text: "\u2193"
                     enabled: stationRow.index < stationModel.count - 1
-                    Accessible.name: i18n("Move station down")
+                    Accessible.name: cfgRoot.tr("Move station down")
                     ToolTip.visible: hovered
                     ToolTip.text: Accessible.name
                     onClicked: cfgRoot.moveStation(stationRow.index, stationRow.index + 1)
@@ -274,7 +340,7 @@ KCM.SimpleKCM {
                     text: "−"
                     opacity: stationRow.stationDisabled ? 0.45 : 1
                     ToolTip.visible: hovered
-                    ToolTip.text: i18n("Remove station")
+                    ToolTip.text: cfgRoot.tr("Remove station")
                     onClicked: cfgRoot.removeStation(stationRow.index)
                 }
             }
@@ -287,19 +353,19 @@ KCM.SimpleKCM {
 
             Button {
                 objectName: "searchStationButton"
-                text: i18n("Search for stations…")
+                text: cfgRoot.tr("Search for stations…")
                 onClicked: stationSearch.open()
             }
 
             Button {
                 objectName: "addStationButton"
-                text: i18n("+ Add station")
+                text: cfgRoot.tr("+ Add station")
                 onClicked: cfgRoot.addStation("", "")
             }
 
             Button {
                 objectName: "sortStationsButton"
-                text: i18n("Sort A–Z")
+                text: cfgRoot.tr("Sort A–Z")
                 enabled: stationModel.count > 1
                 onClicked: cfgRoot.sortStationsByName()
             }
@@ -316,12 +382,12 @@ KCM.SimpleKCM {
             spacing: 12
 
             Label {
-                text: i18n("Design")
+                text: cfgRoot.tr("Design")
             }
 
             ComboBox {
                 Layout.fillWidth: true
-                model: [i18n("Classic"), i18n("Glass")]
+                model: [cfgRoot.tr("Classic"), cfgRoot.tr("Glass")]
                 currentIndex: cfgRoot.cfg_visualStyle === "classic" ? 0 : 1
                 onActivated: cfgRoot.cfg_visualStyle = currentIndex === 0 ? "classic" : "glass"
             }
@@ -331,7 +397,7 @@ KCM.SimpleKCM {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             opacity: 0.6
-            text: i18n("Glass follows your Plasma theme. Background blur and transparency depend on your Plasma theme and system settings.")
+            text: cfgRoot.tr("Glass follows your Plasma theme. Background blur and transparency depend on your Plasma theme and system settings.")
         }
 
         RowLayout {
@@ -339,7 +405,7 @@ KCM.SimpleKCM {
             spacing: 12
 
             Label {
-                text: i18n("Glass transparency")
+                text: cfgRoot.tr("Glass transparency")
             }
 
             Slider {
@@ -356,7 +422,7 @@ KCM.SimpleKCM {
             Label {
                 Layout.preferredWidth: 36
                 horizontalAlignment: Text.AlignRight
-                text: i18n("%1%", Math.round(transparencySlider.value))
+                text: cfgRoot.tr("%1%", Math.round(transparencySlider.value))
             }
         }
 
@@ -364,20 +430,20 @@ KCM.SimpleKCM {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             opacity: 0.6
-            text: i18n("Higher values reveal more of the background. Only the inner surfaces change; the outer Plasma frame and blur stay unchanged.")
+            text: cfgRoot.tr("Higher values reveal more of the background. Only the inner surfaces change; the outer Plasma frame and blur stay unchanged.")
         }
 
         CheckBox {
             id: animCheck
             Layout.fillWidth: true
-            text: i18n("Animate during playback")
+            text: cfgRoot.tr("Animate during playback")
         }
 
         Label {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             opacity: 0.6
-            text: i18n("Volume is set directly in the widget and only affects this widget. If a stream URL changes, update it here.")
+            text: cfgRoot.tr("Volume is set directly in the widget and only affects this widget. If a stream URL changes, update it here.")
         }
 
         // Sorgt unten für Luft, damit der Rahmen der letzten Zeile nicht

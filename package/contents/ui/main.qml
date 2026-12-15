@@ -4,6 +4,7 @@ import QtMultimedia
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import "stationStorage.js" as StationStorage
+import "translations.js" as Translations
 
 PlasmoidItem {
     id: root
@@ -25,6 +26,15 @@ PlasmoidItem {
 
     readonly property bool onDesktop: Plasmoid.formFactor === PlasmaCore.Types.Planar
     property bool stationsLoaded: false
+    readonly property string language: String(Plasmoid.configuration.language || "de")
+
+    function tr(source) {
+        const args = [root.language, source]
+        for (let i = 2; i < arguments.length; ++i) {
+            args.push(arguments[i])
+        }
+        return Translations.t.apply(null, args)
+    }
 
     Layout.preferredWidth: root.onDesktop ? 320 : -1
 
@@ -49,15 +59,15 @@ PlasmoidItem {
 
     readonly property string statusText: {
         if (root.errorText !== "") {
-            return i18n("Error");
+            return root.tr("Error");
         }
         if (root.connecting) {
-            return i18n("Connecting…");
+            return root.tr("Connecting…");
         }
         if (root.playing) {
-            return i18n("LIVE");
+            return root.tr("LIVE");
         }
-        return i18n("Ready");
+        return root.tr("Ready");
     }
 
     MediaDevices {
@@ -84,13 +94,13 @@ PlasmoidItem {
     readonly property string activeAudioDeviceId: root.audioDeviceAvailable ? root.audioDeviceId : ""
     readonly property string audioDeviceLabel: {
         if (!root.audioDeviceAvailable || root.audioDeviceId === "") {
-            return i18n("System default")
+            return root.tr("System default")
         }
         return String(root.selectedAudioDevice.description || root.selectedAudioDevice.id)
     }
 
     readonly property var audioDeviceModel: {
-        const devices = [{ id: "", name: i18n("System default") }]
+        const devices = [{ id: "", name: root.tr("System default") }]
         const outputs = mediaDevices.audioOutputs
         for (let i = 0; i < outputs.length; ++i) {
             const device = outputs[i]
@@ -102,13 +112,13 @@ PlasmoidItem {
         return devices
     }
 
-    Plasmoid.title: i18n("Plasma WebRadio")
-    toolTipMainText: i18n("Plasma WebRadio")
+    Plasmoid.title: root.tr("Plasma WebRadio")
+    toolTipMainText: root.tr("Plasma WebRadio")
     toolTipSubText: {
         var name = (root.stations.length > root.currentIndex && root.currentIndex >= 0)
-                ? root.stations[root.currentIndex].name : i18n("No station");
-        const volumeText = i18n("%1%", Plasmoid.configuration.volume);
-        return i18n("%1 · %2 · %3", name, root.statusText, volumeText);
+                ? root.stations[root.currentIndex].name : root.tr("No station");
+        const volumeText = root.tr("%1%", Plasmoid.configuration.volume);
+        return root.tr("%1 · %2 · %3", name, root.statusText, volumeText);
     }
 
     Plasmoid.backgroundHints: root.onDesktop && root.glassStyle
@@ -286,6 +296,7 @@ PlasmoidItem {
         glassTransparency: root.glassTransparency
         trackTitle: root.trackTitle
         statusText: root.statusText
+        language: root.language
         onToggleRequested: root.toggle(root.currentIndex)
         onCycleRequested: function (delta) { root.cycle(delta) }
     }
@@ -309,6 +320,7 @@ PlasmoidItem {
         statusText: root.statusText
         volume: Plasmoid.configuration.volume
         muted: Plasmoid.configuration.muted
+        language: root.language
         onToggleRequested: function (index) { root.toggle(index) }
         onSetVolumeRequested: function (value) { root.setVolume(value) }
         onMuteToggled: root.toggleMute()

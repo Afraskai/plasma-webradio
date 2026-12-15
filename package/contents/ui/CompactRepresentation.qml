@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import "translations.js" as Translations
 
 Item {
     id: root
@@ -14,9 +15,18 @@ Item {
     property int glassTransparency: 30
     property string trackTitle: ""
     property string statusText: ""
+    property string language: "de"
 
     signal toggleRequested()
     signal cycleRequested(int delta)
+
+    function tr(source) {
+        const args = [root.language, source]
+        for (let i = 2; i < arguments.length; ++i) {
+            args.push(arguments[i])
+        }
+        return Translations.t.apply(null, args)
+    }
 
     Layout.minimumWidth: 78
     Layout.preferredWidth: 110
@@ -98,7 +108,7 @@ Item {
 
         Text {
             Layout.fillWidth: true
-            text: root.station ? root.station.name : i18n("Plasma WebRadio")
+            text: root.station ? root.station.name : root.tr("Plasma WebRadio")
             color: root.animated ? widgetStyle.strongText : widgetStyle.text
             font.bold: true
             font.pixelSize: 11
@@ -121,6 +131,6 @@ Item {
         }
 
         ToolTip.visible: containsMouse
-        ToolTip.text: i18n("%1 · %2", root.station ? root.station.name : i18n("Plasma WebRadio"), root.statusText)
+        ToolTip.text: root.tr("%1 · %2", root.station ? root.station.name : root.tr("Plasma WebRadio"), root.statusText)
     }
 }

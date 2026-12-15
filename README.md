@@ -39,7 +39,7 @@ Available on the [KDE Store](https://store.kde.org/p/2383003/).
 - Compact panel view: click to play or stop, scroll to switch stations
 - Switchable design: **Glass** (default) follows Plasma colors and native
   background effects; **Classic** restores the original dark appearance
-- English and German interface, based on your preferred Plasma language
+- English and German interface, switchable manually in the widget settings
 - No autoplay after login
 
 ## Requirements
@@ -150,9 +150,8 @@ widget.
 
 ## Notes
 
-- Set your language in Plasma System Settings under **Region & Language**. The
-  widget falls back to English if your preferred language is not supported.
-  Station names and track titles are not translated.
+- Choose the interface language with the switch in the widget settings under
+  **General**. Station names and track titles are not translated.
 - The widget grows or shrinks as you add or remove stations. Its width stays
   the same.
 - Radio streams are live, so there is no timeline or seeking.
@@ -175,6 +174,7 @@ package/
     └── ui/
         ├── main.qml
         ├── stationStorage.js
+        ├── translations.js
         ├── IcyMetadata.qml
         ├── FullRepresentation.qml
         ├── CompactRepresentation.qml

@@ -33,6 +33,9 @@
     <entry name="disabledPresets" type="String">
       <default></default>
     </entry>
+    <entry name="language" type="String">
+      <default>de</default>
+    </entry>
   </group>
 
 </kcfg>

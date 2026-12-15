@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import "../translations.js" as Translations
 
 Dialog {
     id: dialog
@@ -11,14 +12,23 @@ Dialog {
     signal stationSelected(string name, string streamUrl)
 
     property var results: []
-    property string message: i18n("Enter at least two characters to search for a station.")
+    property string language: "de"
+    property string message: tr("Enter at least two characters to search for a station.")
     property var request: null
     readonly property var mirrors: [
         "https://all.api.radio-browser.info",
         "https://de2.api.radio-browser.info"
     ]
 
-    title: i18n("Search for stations")
+    function tr(source) {
+        const args = [dialog.language, source]
+        for (let i = 2; i < arguments.length; ++i) {
+            args.push(arguments[i])
+        }
+        return Translations.t.apply(null, args)
+    }
+
+    title: dialog.tr("Search for stations")
     objectName: "stationSearchDialog"
     modal: true
     parent: Overlay.overlay
@@ -27,7 +37,7 @@ Dialog {
     height: Math.min(440, parent ? parent.height - 24 : 440)
     footer: DialogButtonBox {
         Button {
-            text: i18n("Close")
+            text: dialog.tr("Close")
             DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
         }
     }
@@ -35,7 +45,7 @@ Dialog {
     onClosed: {
         if (dialog.request) {
             dialog.cancelRequest()
-            dialog.message = i18n("Search canceled.")
+            dialog.message = dialog.tr("Search canceled.")
         }
     }
     Component.onDestruction: dialog.cancelRequest()
@@ -47,13 +57,13 @@ Dialog {
         }
 
         dialog.results = []
-        dialog.message = i18n("Searching…")
+        dialog.message = dialog.tr("Searching…")
         dialog.searchMirror(term, 0)
     }
 
     function searchMirror(term, mirrorIndex) {
         if (mirrorIndex >= dialog.mirrors.length) {
-            dialog.message = i18n("Radio Browser is currently unavailable. Please try again later.")
+            dialog.message = dialog.tr("Radio Browser is currently unavailable. Please try again later.")
             return
         }
 
@@ -86,7 +96,7 @@ Dialog {
                     return
                 }
                 dialog.cancelRequest()
-                dialog.message = dialog.results.length ? "" : i18n("No matching stations found.")
+                dialog.message = dialog.results.length ? "" : dialog.tr("No matching stations found.")
             }
             timeout.start()
             pending.send()
@@ -130,7 +140,7 @@ Dialog {
             const details = [station.country, station.codec]
                 .filter(value => typeof value === "string" && value.trim())
             if (Number.isFinite(station.bitrate) && station.bitrate > 0) {
-                details.push(i18n("%1 kbit/s", station.bitrate))
+                details.push(dialog.tr("%1 kbit/s", station.bitrate))
             }
             results.push({ name: name, url: url, originalUrl: originalUrl, details: details.join(" · ") })
         }
@@ -156,15 +166,15 @@ Dialog {
                 id: searchField
                 objectName: "stationSearchField"
                 Layout.fillWidth: true
-                placeholderText: i18n("Enter station name")
-                Accessible.name: i18n("Station name")
+                placeholderText: dialog.tr("Enter station name")
+                Accessible.name: dialog.tr("Station name")
                 maximumLength: 120
                 onAccepted: dialog.search()
             }
 
             Button {
                 objectName: "submitStationSearchButton"
-                text: i18n("Search")
+                text: dialog.tr("Search")
                 enabled: searchField.text.trim().length >= 2 && !dialog.request
                 onClicked: dialog.search()
             }
@@ -218,7 +228,7 @@ Dialog {
 
                     Button {
                         objectName: "acceptStationButton"
-                        text: resultRow.alreadyAdded ? i18n("Already in the list") : i18n("Add")
+                        text: resultRow.alreadyAdded ? dialog.tr("Already in the list") : dialog.tr("Add")
                         enabled: !resultRow.alreadyAdded
                         onClicked: dialog.stationSelected(resultRow.modelData.name, resultRow.modelData.url)
                     }
@@ -228,7 +238,7 @@ Dialog {
 
         Label {
             Layout.fillWidth: true
-            text: i18n("Source: Radio Browser")
+            text: dialog.tr("Source: Radio Browser")
             opacity: 0.65
         }
     }

@@ -185,3 +185,9 @@ msgstr "Lautstärke: %1"
 
 msgid "Plasma WebRadio"
 msgstr "Plasma WebRadio"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Switch the widget UI between German and English."
+msgstr "Schaltet die Oberfläche des Widgets zwischen Deutsch und Englisch um."

@@ -11,7 +11,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-VERSION="0.2.0"
+VERSION="0.3.0"
 NAME_OUT="plasma-webradio-v${VERSION}.plasmoid"
 
 if [ ! -f "package/metadata.json" ]; then

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import "translations.js" as Translations
 
 Item {
     id: root
@@ -20,7 +21,16 @@ Item {
     property var audioDevices: []
     property string audioDeviceId: ""
     property string audioDeviceLabel: ""
-    readonly property string volumeText: i18n("%1%", root.volume)
+    property string language: "de"
+    readonly property string volumeText: root.tr("%1%", root.volume)
+
+    function tr(source) {
+        const args = [root.language, source]
+        for (let i = 2; i < arguments.length; ++i) {
+            args.push(arguments[i])
+        }
+        return Translations.t.apply(null, args)
+    }
     readonly property color playbackAccent: root.playing
                                             ? (root.glassStyle ? widgetStyle.accent : "#22c55e")
                                             : (root.connecting ? "#f59e0b" : widgetStyle.secondaryText)
@@ -123,7 +133,7 @@ Item {
                 spacing: 0
 
                 Text {
-                    text: i18n("Plasma WebRadio")
+                    text: root.tr("Plasma WebRadio")
                     color: widgetStyle.text
                     font.bold: true
                     font.pixelSize: 17
@@ -158,7 +168,7 @@ Item {
                     onClicked: root.configureRequested()
 
                     ToolTip.visible: containsMouse
-                    ToolTip.text: i18n("Manage stations…")
+                    ToolTip.text: root.tr("Manage stations…")
                 }
             }
         }
@@ -191,7 +201,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.topMargin: 8
                     visible: root.stations.length === 0
-                    text: i18n("No active stations. Use the settings button to find, add or enable stations.")
+                    text: root.tr("No active stations. Use the settings button to find, add or enable stations.")
                     color: widgetStyle.secondaryText
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
@@ -246,7 +256,7 @@ Item {
                     onClicked: devicePopup.open()
 
                     ToolTip.visible: containsMouse && !devicePopup.opened
-                    ToolTip.text: i18n("Audio output: %1", root.audioDeviceLabel)
+                    ToolTip.text: root.tr("Audio output: %1", root.audioDeviceLabel)
                 }
 
                 Popup {
@@ -274,7 +284,7 @@ Item {
                             Layout.leftMargin: 9
                             Layout.topMargin: 7
                             Layout.bottomMargin: 3
-                            text: i18n("Audio output")
+                            text: root.tr("Audio output")
                             color: widgetStyle.secondaryText
                             font.bold: true
                             font.pixelSize: 11
@@ -336,7 +346,7 @@ Item {
                         Text {
                             Layout.fillWidth: true
                             visible: root.audioDevices.length <= 1
-                            text: i18n("No audio devices found.")
+                            text: root.tr("No audio devices found.")
                             color: widgetStyle.secondaryText
                             font.pixelSize: 11
                             wrapMode: Text.WordWrap
@@ -358,7 +368,7 @@ Item {
                                 anchors.left: parent.left
                                 anchors.leftMargin: 9
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: root.muted ? i18n("Unmute") : i18n("Mute")
+                                text: root.muted ? root.tr("Unmute") : root.tr("Mute")
                                 color: muteArea.containsMouse ? widgetStyle.text : widgetStyle.secondaryText
                                 font.pixelSize: 12
                             }
@@ -445,7 +455,7 @@ Item {
                     }
 
                     ToolTip.visible: containsMouse
-                    ToolTip.text: i18n("Volume: %1", root.volumeText)
+                    ToolTip.text: root.tr("Volume: %1", root.volumeText)
                 }
             }
 

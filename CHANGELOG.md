@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 - 2026-12-15
+
+- Added a language switch in the settings to toggle the whole widget between
+  German and English manually.
+
 ## 0.2.0 - 2026-12-02
 
 - Added a system-adaptive glass design as the default for desktop and panel views.

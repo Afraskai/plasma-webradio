@@ -39,7 +39,7 @@ Erhältlich im [KDE Store](https://store.kde.org/p/2383003/).
 - Kompakte Panel-Ansicht: Klick = Play/Stop, Mausrad = Sender wechseln
 - Umschaltbares Design: **Glas** (Standard) nutzt Plasma-Farben und native
   Hintergrundeffekte; **Klassisch** stellt das bisherige dunkle Aussehen wieder her
-- Deutsche und englische Oberfläche, passend zur bevorzugten Sprache von Plasma
+- Deutsche und englische Oberfläche, manuell in den Widget-Einstellungen umschaltbar
 - Kein Autoplay nach dem Anmelden
 
 ## Voraussetzungen
@@ -151,9 +151,9 @@ ausgegraute Zeile in den Einstellungen und erscheint nicht mehr im Widget.
 
 ## Hinweise
 
-- Die Sprache stellst du in den Plasma-Systemeinstellungen unter **Region und
-  Sprache** ein. Wenn keine unterstützte Sprache gewählt ist, erscheint das
-  Widget auf Englisch. Sendernamen und Musiktitel werden nicht übersetzt.
+- Die Sprache stellst du in den Einstellungen des Widgets unter **Allgemein**
+  über den Schalter zwischen Deutsch und Englisch um. Sendernamen und Musiktitel
+  werden nicht übersetzt.
 - Die Widget-Höhe folgt der Senderanzahl (breiter wird das Widget dabei nicht):
   Sender hinzufügen lässt es wachsen, entfernen schrumpft es wieder.
 - Webradio-Streams sind Live-Streams: Es gibt keine Zeitleiste und kein Spulen.
@@ -175,6 +175,7 @@ package/
     └── ui/
         ├── main.qml
         ├── stationStorage.js
+        ├── translations.js
         ├── IcyMetadata.qml
         ├── FullRepresentation.qml
         ├── CompactRepresentation.qml
